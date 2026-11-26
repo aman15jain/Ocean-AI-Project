@@ -135,6 +135,16 @@ class FakeLLM(LLMClient):
             out.append({"kind": "false_premise", "chunk_id": cid, "question": "Since it is 999 days, how do I apply?", "expected_facts": [_fragment(text)], "false_claim": "it is 999 days"})
         return {"cases": out}
 
+    def _evalgen_boundary(self, user, system):
+        ps = _passages(user.split("PASSAGES:", 1)[1])
+        out = []
+        for cid, text in ps[:3]:
+            out.append({"kind": "threshold", "chunk_id": cid, "question": "My case involves 987654 units - what applies?", "expected_facts": [_fragment(text)], "rule_quote": _fragment(text)})
+        if ps:  # deliberately invalid: reuses the passage's own numbers -> must be rejected
+            cid, text = ps[0]
+            out.append({"kind": "threshold", "chunk_id": cid, "question": "What about " + " ".join(re.findall(r"\d+", text)[:2]) + "?", "expected_facts": [_fragment(text)], "rule_quote": ""})
+        return {"cases": out}
+
     def _evalgen_tool(self, user, system):
         recs = re.findall(r"\[([^\]]+)\] (.+)", user.split("RECORDS:", 1)[1])
         cases = []

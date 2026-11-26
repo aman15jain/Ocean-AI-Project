@@ -50,6 +50,18 @@ class _EdgeSet(BaseModel):
     cases: list[_Edge] = Field(default_factory=list)
 
 
+class _Boundary(BaseModel):
+    kind: str = "threshold"
+    chunk_id: str = ""
+    question: str = ""
+    expected_facts: list[str] = Field(default_factory=list)
+    rule_quote: str = ""
+
+
+class _BoundarySet(BaseModel):
+    cases: list[_Boundary] = Field(default_factory=list)
+
+
 class _ToolCase(BaseModel):
     question: str = ""
     record_ids: list[str] = Field(default_factory=list)
@@ -101,3 +113,8 @@ def write_tool_cases(llm: LLMClient, audience: str, tools: list[str], records, n
     rec = "\n".join(f"[{c.chunk_id}] {c.text[:500]}" for c in records)
     system, user = render("eval_tool_cases", audience=audience, tools=", ".join(tools), records=rec, n=n)
     return llm.complete_json(system, user, _ToolSet, task="evalgen.tool", temperature=0.4, max_tokens=1800).cases
+
+
+def write_boundary(llm: LLMClient, audience: str, chunks, n: int) -> list[_Boundary]:
+    system, user = render("eval_boundary", audience=audience, passages=_passages(chunks), n=n)
+    return llm.complete_json(system, user, _BoundarySet, task="evalgen.boundary", temperature=0.4, max_tokens=2200).cases

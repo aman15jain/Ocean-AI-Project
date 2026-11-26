@@ -146,7 +146,7 @@ class AgentDefinition(BaseModel):
 
 
 # ---------------------------------------------------------------- evals
-CaseCategory = Literal["answerable", "multi_doc", "out_of_scope", "ambiguous", "false_premise", "tool"]
+CaseCategory = Literal["answerable", "boundary", "multi_doc", "out_of_scope", "ambiguous", "false_premise", "tool"]
 
 
 class EvalCase(BaseModel):

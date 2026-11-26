@@ -298,7 +298,7 @@ class LLMClient:
                         continue
                 if resp.status_code in (503, 529) and fallback and payload["model"] == model:
                     overloads += 1
-                    if overloads >= 2:
+                    if overloads >= settings.fallback_after_overloads:
                         # provider overloaded: switch to the configured fallback, cool down the primary
                         log.warning("LLM %s: %s overloaded, falling back to %s", task, model, fallback)
                         self._overloaded_until[model] = time.time() + settings.fallback_cooldown_s

@@ -89,7 +89,8 @@ class Settings:
     llm_max_concurrency: int = field(default_factory=lambda: _env_int("LLM_MAX_CONCURRENCY", 4))
     # "primary=fallback,primary2=fallback2": used when the primary keeps returning 503/overloaded
     model_fallbacks: dict = field(default_factory=lambda: _parse_fallbacks(_env("MODEL_FALLBACKS", "")))
-    fallback_cooldown_s: float = field(default_factory=lambda: _env_float("FALLBACK_COOLDOWN_S", 180.0))
+    fallback_cooldown_s: float = field(default_factory=lambda: _env_float("FALLBACK_COOLDOWN_S", 45.0))
+    fallback_after_overloads: int = field(default_factory=lambda: max(1, _env_int("FALLBACK_AFTER_OVERLOADS", 3)))
     llm_cache: bool = field(default_factory=lambda: _env_bool("LLM_CACHE", True))
 
     # ---- Embeddings / vector store -----------------------------------

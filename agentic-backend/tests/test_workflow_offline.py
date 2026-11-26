@@ -48,7 +48,9 @@ def test_hr_run_end_to_end(isolated_storage):
     evals = EvalSet.model_validate(load_json(d / "evals.json"))
     assert len(evals.cases) >= 20
     cats = {c.category for c in evals.cases}
-    assert {"answerable", "out_of_scope", "multi_doc"} <= cats
+    assert {"answerable", "out_of_scope", "multi_doc", "boundary"} <= cats
+    rej = evals.generation_report["rejected_proposals"]
+    assert any("reuses the passage" in r["reason"] for r in rej)  # rule-application validator works
     assert all(c.expected_facts for c in evals.cases if c.expected_behavior != "refuse")
     rep = load_json(d / "report.json")
     assert rep["final_score"] <= 100 and len(rep["iterations"]) <= 4

@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import random
+import re
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
@@ -27,7 +28,7 @@ from tools.calculator import safe_eval
 from utils.textmatch import fact_score, longest_shared_run, numbers, quote_found
 
 log = logging.getLogger("forge.evalgen")
-EVAL_PROMPTS = ["eval_answerable", "eval_multi_doc", "eval_out_of_scope", "eval_edge_cases", "eval_tool_cases"]
+EVAL_PROMPTS = ["eval_answerable", "eval_boundary", "eval_multi_doc", "eval_out_of_scope", "eval_edge_cases", "eval_tool_cases"]
 
 
 def _fmt_number(v) -> str:
@@ -165,30 +166,44 @@ class EvalGenerator:
         return best if best is not None and fact_score(text, best.text) >= 0.8 else None
 
     def multi_doc(self, n: int) -> list[EvalCase]:
-        chunks = self._text_chunks()
+        # Candidates: prose chunks plus a sample of tabular rows, so a catalogue record can be
+        # paired with the policy/register passage that governs it (e.g. part row <-> supplier terms).
+        rows = self._csv_chunks()
+        row_sample = self.rng.sample(rows, min(15, len(rows))) if rows else []
+        chunks = self._text_chunks() + row_sample
+        is_row = {c.chunk_id for c in row_sample}
         docs = sorted({c.doc_id for c in chunks})
         if n <= 0 or len(docs) < 2:
             return []
         idx = {c.chunk_id: i for i, c in enumerate(self.agent.kb.chunks)}
         vec = self.agent.kb.vectors
-        pairs = []
+        by_combo: list[list[tuple]] = []
         for i, da in enumerate(docs):
             for db in docs[i + 1 :]:
                 A = [c for c in chunks if c.doc_id == da]
                 B = [c for c in chunks if c.doc_id == db]
                 sims = vec[[idx[c.chunk_id] for c in A]] @ vec[[idx[c.chunk_id] for c in B]].T
                 order = np.dstack(np.unravel_index(np.argsort(-sims, axis=None), sims.shape))[0]
-                taken = 0
+                combo, used = [], set()
                 for ai, bi in order:
                     s = sims[ai, bi]
-                    if s > 0.92:
-                        continue  # near duplicates make trivial pairs
-                    if s < 0.45 or taken >= 2:
+                    a, b = A[ai], B[bi]
+                    floor = 0.3 if (a.chunk_id in is_row or b.chunk_id in is_row) else 0.45  # rows vs prose score lower
+                    if s > 0.92 or a.chunk_id in used or b.chunk_id in used:
+                        continue  # near duplicates make trivial pairs; keep pairs diverse
+                    if s < floor or len(combo) >= 2:
                         break
-                    pairs.append((float(s), A[ai], B[bi]))
-                    taken += 1
-        pairs.sort(key=lambda t: -t[0])
-        chosen = [(a, b) for _, a, b in pairs[: n + 2]]
+                    combo.append((float(s), a, b))
+                    used |= {a.chunk_id, b.chunk_id}
+                if combo:
+                    by_combo.append(combo)
+        # round-robin across document combinations so pairs cover different documents
+        chosen = []
+        for k in range(2):
+            for combo in by_combo:
+                if k < len(combo):
+                    chosen.append((combo[k][1], combo[k][2]))
+        chosen = chosen[: n + 2]
         if not chosen:
             return []
         try:
@@ -293,6 +308,65 @@ class EvalGenerator:
             )
         return out["ambiguous"][:n_amb] + out["false_premise"][:n_false]
 
+    _RULE_RE = re.compile(
+        r"\b(up to|above|below|over|under|more than|less than|at least|at most|maximum|minimum|exceed\w*|within|"
+        r"unless|only (?:if|after|when|for)|not (?:eligible|permitted|allowed)|requires?|must|eligib\w+|between)\b",
+        re.IGNORECASE,
+    )
+
+    def boundary(self, n: int) -> list[EvalCase]:
+        """Rule-application cases: a concrete situation near a threshold or an exception.
+
+        Validation: the outcome facts must be verbatim in the rule passage, and for
+        'threshold' cases the question must contain a value that is NOT in the passage
+        (so the agent has to apply the rule, not just look up a number)."""
+        if n <= 0:
+            return []
+        rule_chunks = [c for c in self._text_chunks() if len(self._RULE_RE.findall(c.text)) >= 2 and len(numbers(c.text)) >= 2]
+        if not rule_chunks:
+            return []
+        rule_chunks.sort(key=lambda c: -len(self._RULE_RE.findall(c.text)))
+        pool = rule_chunks[: max(n + 3, 6)]
+        self.rng.shuffle(pool)
+        try:
+            proposals = writer.write_boundary(self.llm, self.req.audience, pool, n + 2)
+        except LLMError as e:
+            log.warning("boundary generation failed: %s", e)
+            return []
+        allowed = {c.chunk_id: c for c in pool}
+        cases = []
+        for p in proposals:
+            q = p.question.strip()
+            chunk = allowed.get(p.chunk_id.strip()) or self._find_chunk_for(p.rule_quote or " ".join(p.expected_facts), pool)
+            if chunk is None or not q:
+                self._reject("boundary", q, "rule passage not identifiable")
+                continue
+            ok, bad = self._verify_facts(p.expected_facts, chunk.text)
+            if not ok:
+                self._reject("boundary", q, f"outcome facts not in rule passage: {bad[:2]}")
+                continue
+            kind = "condition" if "cond" in p.kind.lower() else "threshold"
+            if kind == "threshold" and not (numbers(q) - numbers(chunk.text)):
+                self._reject("boundary", q, "threshold question reuses the passage's own numbers instead of a new situation")
+                continue
+            if any(fact_score(f, q) >= 0.9 for f in ok):
+                self._reject("boundary", q, "question gives away the expected outcome")
+                continue
+            cases.append(
+                EvalCase(
+                    id="",
+                    category="boundary",
+                    question=q,
+                    expected_behavior="answer",
+                    expected_facts=ok,
+                    expected_sources=[chunk.filename],
+                    evidence=[Evidence(chunk_id=chunk.chunk_id, document=chunk.filename, page=chunk.page, quote=(p.rule_quote or chunk.text[:160])[:300], verified=quote_found(p.rule_quote, chunk.text))],
+                    notes=f"{kind}: apply the rule to a new situation",
+                    generation={"prompt": "eval_boundary", "validated": True, "kind": kind},
+                )
+            )
+        return cases[:n]
+
     def tool_cases(self, n: int) -> list[EvalCase]:
         tools = [t.name for t in self.agent.definition.tools]
         if n <= 0 or not ({"csv_lookup", "calculator"} & set(tools)):
@@ -362,7 +436,7 @@ class EvalGenerator:
     def generate(self) -> EvalSet:
         mix = dict(self.policy["eval_mix"])
         has_tool_data = bool({"csv_lookup", "calculator"} & {t.name for t in self.agent.definition.tools})
-        n_text_docs = len({c.doc_id for c in self._text_chunks()})
+        n_text_docs = len({c.doc_id for c in self._text_chunks()} | {c.doc_id for c in self._csv_chunks()})
         if not has_tool_data:
             mix["answerable"] += mix.pop("tool")
             mix["tool"] = 0
@@ -373,6 +447,10 @@ class EvalGenerator:
 
         cases: list[EvalCase] = []
         cases += self.answerable(mix["answerable"])
+        b = self.boundary(mix.get("boundary", 0))
+        cases += b
+        if len(b) < mix.get("boundary", 0):  # documents without rules: fall back to plain questions
+            cases += self.answerable(mix["boundary"] - len(b))
         cases += self.multi_doc(mix["multi_doc"])
         cases += self.edge(mix["ambiguous"], mix["false_premise"])
         cases += self.tool_cases(mix["tool"])
