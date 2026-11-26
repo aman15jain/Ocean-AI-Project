@@ -191,3 +191,42 @@ def test_merge_system_for_models_without_system_role():
 
     m = _merge_system([{"role": "system", "content": "S"}, {"role": "user", "content": "U"}])
     assert m == [{"role": "user", "content": "<instructions>\nS\n</instructions>\n\nU"}]
+
+
+def test_fallback_chain_skips_overloaded_and_daily_exhausted_models(monkeypatch):
+    """Bug: a per-DAY 429 was retried with 90 s sleeps; the chain must fail over instead."""
+    import httpx
+
+    from config import settings
+    from llm.client import LLMClient, UsageTracker
+
+    monkeypatch.setattr(settings, "llm_provider", "gemini")
+    monkeypatch.setattr(settings, "api_key", "test")
+    monkeypatch.setattr(settings, "model_fallbacks", {"open-a": ["open-b", "lite"]})
+    monkeypatch.setattr(settings, "fallback_after_overloads", 2)
+    seen = []
+
+    def handler(request):
+        model = __import__("json").loads(request.content)["model"]
+        seen.append(model)
+        if model == "open-a":
+            return httpx.Response(503, text='{"error": {"message": "high demand"}}')
+        if model == "open-b":
+            return httpx.Response(429, text='{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier", "retryDelay": "38476s"}')
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}], "usage": {"prompt_tokens": 1, "completion_tokens": 1}})
+
+    LLMClient._overloaded_until.clear()
+    LLMClient._exhausted_until.clear()
+    c = LLMClient(UsageTracker(), use_cache=False)
+    c._http = httpx.Client(transport=httpx.MockTransport(handler))
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    assert c.chat([{"role": "user", "content": "hi"}], model="open-a") == "ok"
+    assert seen == ["open-a", "open-a", "open-b", "lite"]
+    snap = c.tracker.snapshot()
+    assert snap["by_task"]["generic"]["models"] == {"lite": 1}
+    # next call starts directly at the first usable model (open-a cooling down, open-b exhausted)
+    seen.clear()
+    c.chat([{"role": "user", "content": "again"}], model="open-a")
+    assert seen == ["lite"]
+    LLMClient._overloaded_until.clear()
+    LLMClient._exhausted_until.clear()

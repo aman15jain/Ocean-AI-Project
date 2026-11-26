@@ -199,10 +199,22 @@ def _retry_wait(resp: httpx.Response, attempt: int) -> float:
     return float(min(60, 2 ** attempt * 2))
 
 
+def _quota_delay(resp: httpx.Response) -> float:
+    m = _RETRY_DELAY_RE.search(resp.text or "")
+    return float(m.group(1)) if m else 3600.0
+
+
+def _is_daily_quota(resp: httpx.Response) -> bool:
+    """429 caused by a per-day quota (retrying in seconds is pointless)."""
+    body = resp.text or ""
+    return "perday" in body.lower().replace("_", "") or _quota_delay(resp) > 600
+
+
 class LLMClient:
     _semaphore = threading.BoundedSemaphore(max(1, settings.llm_max_concurrency))
     _no_system_models: set[str] = set()
     _overloaded_until: dict[str, float] = {}
+    _exhausted_until: dict[str, float] = {}  # models whose DAILY quota is used up
 
     def __init__(self, tracker: UsageTracker | None = None, *, use_cache: bool | None = None):
         self.tracker = tracker or UsageTracker(budget_tokens=0)
@@ -272,10 +284,22 @@ class LLMClient:
         attempt = 0
         adaptations = 0  # 400-driven payload fixes do not consume retry attempts
         overloads = 0
-        fallback = settings.model_fallbacks.get(model)
-        if fallback and self._overloaded_until.get(model, 0) > time.time():
-            payload["model"] = fallback  # primary is cooling down after repeated overloads
-            self.tracker.record_fallback(model, fallback)
+        chain = [model] + [m for m in settings.model_fallbacks.get(model, []) if m != model]
+
+        def usable(m: str) -> bool:
+            now = time.time()
+            return self._exhausted_until.get(m, 0) <= now and self._overloaded_until.get(m, 0) <= now
+
+        def next_model(after: str) -> str | None:
+            rest = chain[chain.index(after) + 1 :] if after in chain else []
+            return next((m for m in rest if self._exhausted_until.get(m, 0) <= time.time()), None)
+
+        start = next((m for m in chain if usable(m)), None) or next((m for m in chain if self._exhausted_until.get(m, 0) <= time.time()), None)
+        if start is None:
+            raise LLMError(f"all models for '{task}' are out of daily quota: {chain}")
+        if start != model:  # primary cooling down / exhausted
+            payload["model"] = start
+            self.tracker.record_fallback(model, start)
         while attempt <= settings.llm_max_retries:
             t0 = time.time()
             try:
@@ -296,14 +320,27 @@ class LLMClient:
                     if "reasoning_effort" in payload:
                         payload.pop("reasoning_effort")
                         continue
-                if resp.status_code in (503, 529) and fallback and payload["model"] == model:
+                current = payload["model"]
+                if resp.status_code == 429 and _is_daily_quota(resp):
+                    # a per-DAY quota will not recover in seconds: never sleep on it, fail over now
+                    self._exhausted_until[current] = time.time() + _quota_delay(resp)
+                    nxt = next_model(current)
+                    log.warning("LLM %s: %s daily quota exhausted%s", task, current, f", switching to {nxt}" if nxt else "")
+                    if nxt is None:
+                        raise LLMError(f"daily quota exhausted for {current} and no fallback left ({chain})")
+                    payload["model"] = nxt
+                    self.tracker.record_fallback(model, nxt)
+                    continue
+                if resp.status_code in (503, 529) and next_model(current):
                     overloads += 1
                     if overloads >= settings.fallback_after_overloads:
-                        # provider overloaded: switch to the configured fallback, cool down the primary
-                        log.warning("LLM %s: %s overloaded, falling back to %s", task, model, fallback)
-                        self._overloaded_until[model] = time.time() + settings.fallback_cooldown_s
-                        payload["model"] = fallback
-                        self.tracker.record_fallback(model, fallback)
+                        # provider overloaded: move down the fallback chain, cool this model down
+                        nxt = next_model(current)
+                        log.warning("LLM %s: %s overloaded, falling back to %s", task, current, nxt)
+                        self._overloaded_until[current] = time.time() + settings.fallback_cooldown_s
+                        payload["model"] = nxt
+                        self.tracker.record_fallback(model, nxt)
+                        overloads = 0
                         continue
                 if resp.status_code in (408, 409, 425, 429) or resp.status_code >= 500:
                     wait = _retry_wait(resp, attempt)

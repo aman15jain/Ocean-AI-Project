@@ -63,10 +63,11 @@ def _provider_key(provider: str) -> str:
 def _parse_fallbacks(spec: str) -> dict:
     out = {}
     for pair in spec.split(","):
-        if "=" in pair:
+        if "=" in pair:  # "primary=fallback1|fallback2" -> ordered chain
             a, b = pair.split("=", 1)
-            if a.strip() and b.strip():
-                out[a.strip()] = b.strip()
+            chain = [m.strip() for m in b.split("|") if m.strip()]
+            if a.strip() and chain:
+                out[a.strip()] = chain
     return out
 
 
