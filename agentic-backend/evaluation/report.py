@@ -89,6 +89,9 @@ def caveats(final: Scorecard, evalset: EvalSet, ground: GroundabilityReport, usa
     dr = final.metrics.get("judge_disagreement_rate")
     if dr is not None:
         out.append(f"LLM judge vs deterministic fact matcher disagreement rate: {round(100 * dr, 1)}% of judged facts (disagreements re-judged with reversed fact order, majority vote).")
+    ju = final.metrics.get("judge_unavailable") or 0
+    if ju:
+        out.append(f"WARNING: the LLM judge was unavailable for {ju} case(s) (provider quota/overload); those were scored by deterministic fact matching only, which under-credits correct paraphrases. Compare iterations with care.")
     infra = final.metrics.get("infra_errors") or 0
     if infra:
         out.append(f"{infra} case(s) failed because the LLM provider was unavailable (quota/overload), not because of agent behaviour. They are counted as failures (the score is not inflated) and were not targeted by the optimizer; re-run when the provider recovers.")

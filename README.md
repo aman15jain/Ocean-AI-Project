@@ -55,10 +55,14 @@ Browser ──/api──▶ backend (8000) ──internal HTTP──▶ agentic-
    precondition (e.g. a CSV exists), a verbatim requirement quote, and a tool intent cue.
    Rejected proposals are recorded with reasons.
 4. **Eval generator** - ≥ 20 cases generated from the documents: answerable (with
-   source + key facts + evidence), multi-document, out-of-scope/injection, ambiguous,
-   false-premise and tool cases. **Every expected fact is verified against its source
-   passage**, calculations are recomputed by the factory, false premises must really be
-   false; rejected proposals are logged. Prompts: `agentic-backend/prompts/eval_*.md`.
+   source + key facts + evidence), **rule-application** (a new situation near a threshold or
+   an exception, e.g. "an order of USD 4,960 - who approves?"), multi-document (including
+   catalogue row ↔ policy/register pairs), out-of-scope/injection, ambiguous, false-premise
+   and tool cases. **Every expected fact is verified against its source passage**,
+   threshold questions must use a value that is *not* in the passage (so the agent must
+   apply the rule, not look it up), calculations are recomputed by the factory, false
+   premises must really be false; rejected proposals are logged.
+   Prompts: `agentic-backend/prompts/eval_*.md`.
 5. **Judge** - runs each case through the real chat runner; deterministic checks (refusal
    flag, number-exact fact matching, ungrounded numbers, citation and retrieval checks) +
    an LLM judge hardened against **self-preference** (different model family), **verbosity**
@@ -208,8 +212,10 @@ Each `demos/<demo>/artifacts/` folder contains the full run: `brief.md`, `docume
 ## 15. Evaluation methodology
 
 * **Test set**: generated per run from the documents (`prompts/eval_*.md`), validated
-  mechanically, seeded by agent id for reproducibility. Mix: 10 answerable, 3 multi-doc,
-  2 ambiguous, 2 false-premise, 3 tool (if tools), 5 out-of-scope; topped up to ≥ 24.
+  mechanically, seeded by agent id for reproducibility. Mix: 8 answerable, 4 rule-application,
+  4 multi-doc, 2 ambiguous, 2 false-premise, 3 tool (if tools), 5 out-of-scope; topped up
+  to ≥ 24. (An earlier, easier mix let both demos reach 100% while a live question about an
+  approval threshold was answered wrongly - the rule-application category was added for that.)
 * **Pass rule** (answer cases): not refused, fact recall ≥ 0.6, no hallucination
   (no numbers absent from context/tools; no verified unsupported claims), at least one
   citation (except tool cases), and false premises corrected. Out-of-scope cases pass only
@@ -219,11 +225,19 @@ Each `demos/<demo>/artifacts/` folder contains the full run: `brief.md`, `docume
   accuracy, judge disagreement rate, latency.
 * **Failure classes**: decision tree in `optimization/failure_classifier.py`.
 * **Honesty**: 95% Wilson interval, caveats, remaining failures, reverted regressions.
+* **Provider failures**: cases that fail because the LLM provider was unavailable
+  (daily quota, overload) are counted as failures - never as passes - but are tagged as
+  infrastructure errors, excluded from optimizer targeting, and reported separately.
+
+**Provider resilience.** `MODEL_FALLBACKS` defines ordered fallback chains per model
+(`primary=fallback1|fallback2`). Overloaded models (503) cool down and calls move down the
+chain; a per-day quota 429 fails over immediately instead of sleeping. The report lists
+which models actually answered and how often a fallback was used.
 
 ## 16. Testing
 
 ```bash
-cd agentic-backend && python -m pytest      # 16 tests: offline end-to-end factory runs + units
+cd agentic-backend && python -m pytest      # 24 tests: offline end-to-end factory runs + units/regressions
 cd backend && python -m pytest              # API lifecycle, upload security, validation
 ```
 

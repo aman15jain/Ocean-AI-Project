@@ -39,6 +39,7 @@ def build_scorecard(results: list[CaseResult], iteration: int, agent_version: in
         "judge_disagreement_rate": _ratio(disagreements, judged_facts),
         "errors": sum(1 for r in results if r.error),
         "infra_errors": sum(1 for r in results if r.checks.get("infra_error")),
+        "judge_unavailable": sum(1 for r in results if (r.judge or {}).get("error")),
         "avg_latency_s": round(sum(r.latency_s for r in results) / total, 2) if total else None,
     }
     by_cat: dict = defaultdict(lambda: {"total": 0, "passed": 0})
