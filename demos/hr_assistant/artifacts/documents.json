@@ -1,0 +1,38 @@
+[
+  {
+    "doc_id": "employee_handbook-b79d364a",
+    "filename": "employee_handbook.pdf",
+    "path": "C:\\Users\\aman1\\OneDrive\\Desktop\\OceanAI Project\\ForgeAI\\demos\\hr_assistant\\documents\\employee_handbook.pdf",
+    "doc_type": "pdf",
+    "sha256": "b79d364a9dafd56ac73247e079e0b3779d66f0d1262fd86b86a496502b8ab3d7",
+    "columns": [],
+    "n_rows": 0,
+    "injection_flags": [],
+    "n_pages": 2,
+    "n_chars": 3734
+  },
+  {
+    "doc_id": "hr_policy-fe0def9c",
+    "filename": "hr_policy.pdf",
+    "path": "C:\\Users\\aman1\\OneDrive\\Desktop\\OceanAI Project\\ForgeAI\\demos\\hr_assistant\\documents\\hr_policy.pdf",
+    "doc_type": "pdf",
+    "sha256": "fe0def9caec3d342b0bf7e29c20d107fa8e214cd47ab166d5c6c15d1c82a460f",
+    "columns": [],
+    "n_rows": 0,
+    "injection_flags": [],
+    "n_pages": 2,
+    "n_chars": 3916
+  },
+  {
+    "doc_id": "leave_policy-2cc988fc",
+    "filename": "leave_policy.pdf",
+    "path": "C:\\Users\\aman1\\OneDrive\\Desktop\\OceanAI Project\\ForgeAI\\demos\\hr_assistant\\documents\\leave_policy.pdf",
+    "doc_type": "pdf",
+    "sha256": "2cc988fc52128c8f64e27b82a9a21dcfdcd96de4430dfc70f7761333ac8c9b85",
+    "columns": [],
+    "n_rows": 0,
+    "injection_flags": [],
+    "n_pages": 2,
+    "n_chars": 3297
+  }
+]

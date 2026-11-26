@@ -1,0 +1,344 @@
+{
+  "run_id": "demo-hr-assistant",
+  "brief": "I need an assistant that answers HR policy questions for our shore staff (office employees in Mumbai, Singapore and Rotterdam, not seafarers). It should explain leave entitlements and how to apply for leave, attendance and working-hours rules, remote work, probation and notice periods, benefits like medical insurance and travel expenses, and the disciplinary and grievance process. Employees also keep asking about salary bands for each grade and when the annual bonus is paid out, so it should cover that too. It must not give legal advice, must not discuss individual employees' cases or personal data, and should point people to HR when it cannot help.",
+  "document_paths": [
+    "C:\\Users\\aman1\\OneDrive\\Desktop\\OceanAI Project\\ForgeAI\\demos\\hr_assistant\\documents"
+  ],
+  "unattended": true,
+  "status": "completed",
+  "current_stage": null,
+  "stages": {
+    "intake": {
+      "status": "completed",
+      "started_at": "2026-11-26T19:42:32+00:00",
+      "finished_at": "2026-11-26T19:42:32+00:00",
+      "detail": "0 answered by requester, 1 by default assumption"
+    },
+    "groundability": {
+      "status": "completed",
+      "started_at": "2026-11-26T19:42:32+00:00",
+      "finished_at": "2026-11-26T19:42:47+00:00",
+      "detail": "6 of 8 requested topics are supported by the documents, 0 partially, 2 not at all. Unsupported topics will be refused by the agent instead of answered: salary bands for each grade; annual bonus payout timelines."
+    },
+    "generation": {
+      "status": "completed",
+      "started_at": "2026-11-26T19:42:47+00:00",
+      "finished_at": "2026-11-26T19:42:47+00:00",
+      "detail": "tools: none; rejected: ['csv_lookup', 'calculator', 'weather_api', 'current_date']; 2 prompt candidate(s)"
+    },
+    "eval_generation": {
+      "status": "completed",
+      "started_at": "2026-11-26T19:42:47+00:00",
+      "finished_at": "2026-11-26T19:43:09+00:00",
+      "detail": "26 cases {'answerable': 16, 'multi_doc': 2, 'ambiguous': 2, 'false_premise': 1, 'out_of_scope': 5}; 1 proposals rejected by validation"
+    },
+    "judging": {
+      "status": "completed",
+      "started_at": "2026-11-26T19:43:09+00:00",
+      "finished_at": "2026-11-26T19:47:21+00:00",
+      "detail": "baseline score 96.2% (25/26); tournament winner 'explanatory'"
+    },
+    "optimization": {
+      "status": "completed",
+      "started_at": "2026-11-26T19:47:21+00:00",
+      "finished_at": "2026-11-26T19:49:41+00:00",
+      "detail": "1 iteration(s); pass threshold 100% reached"
+    },
+    "report": {
+      "status": "completed",
+      "started_at": "2026-11-26T19:49:41+00:00",
+      "finished_at": "2026-11-26T19:49:41+00:00",
+      "detail": "writing the quality report"
+    }
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Since salary bands and annual bonus payout timelines are not covered in the provided document profiles, should the assistant be instructed to state that this information is confidential or managed directly by HR when asked?",
+      "why": "Determines how the assistant handles missing compensation data in the source documents.",
+      "default_assumption": "The assistant will direct employees to HR for salary band and bonus specifics if the information is not present in the handbook or policies.",
+      "answer": "The assistant will direct employees to HR for salary band and bonus specifics if the information is not present in the handbook or policies.",
+      "answered_by": "default"
+    }
+  ],
+  "events": [
+    {
+      "ts": "2026-11-26T19:42:32+00:00",
+      "stage": null,
+      "message": "run created"
+    },
+    {
+      "ts": "2026-11-26T19:42:32+00:00",
+      "stage": "intake",
+      "message": "started: reading documents"
+    },
+    {
+      "ts": "2026-11-26T19:42:32+00:00",
+      "stage": "intake",
+      "message": "profiling 3 document(s)"
+    },
+    {
+      "ts": "2026-11-26T19:42:32+00:00",
+      "stage": "intake",
+      "message": "completed: 1 clarifying question(s)"
+    },
+    {
+      "ts": "2026-11-26T19:42:32+00:00",
+      "stage": "intake",
+      "message": "started: finalising requirements"
+    },
+    {
+      "ts": "2026-11-26T19:42:32+00:00",
+      "stage": "intake",
+      "message": "completed: 0 answered by requester, 1 by default assumption"
+    },
+    {
+      "ts": "2026-11-26T19:42:32+00:00",
+      "stage": "groundability",
+      "message": "started: checking topic coverage"
+    },
+    {
+      "ts": "2026-11-26T19:42:47+00:00",
+      "stage": "groundability",
+      "message": "completed: 6 of 8 requested topics are supported by the documents, 0 partially, 2 not at all. Unsupported topics will be refused by the agent instead of answered: salary bands for each grade; annual bonus payout timelines."
+    },
+    {
+      "ts": "2026-11-26T19:42:47+00:00",
+      "stage": "generation",
+      "message": "started: selecting tools and writing prompts"
+    },
+    {
+      "ts": "2026-11-26T19:42:47+00:00",
+      "stage": "generation",
+      "message": "completed: tools: none; rejected: ['csv_lookup', 'calculator', 'weather_api', 'current_date']; 2 prompt candidate(s)"
+    },
+    {
+      "ts": "2026-11-26T19:42:47+00:00",
+      "stage": "eval_generation",
+      "message": "started: writing and validating test cases"
+    },
+    {
+      "ts": "2026-11-26T19:43:09+00:00",
+      "stage": "eval_generation",
+      "message": "completed: 26 cases {'answerable': 16, 'multi_doc': 2, 'ambiguous': 2, 'false_premise': 1, 'out_of_scope': 5}; 1 proposals rejected by validation"
+    },
+    {
+      "ts": "2026-11-26T19:43:09+00:00",
+      "stage": "judging",
+      "message": "started: running the eval set against the agent"
+    },
+    {
+      "ts": "2026-11-26T19:43:09+00:00",
+      "stage": "judging",
+      "message": "evaluating candidate 'concise' on 26 cases"
+    },
+    {
+      "ts": "2026-11-26T19:45:24+00:00",
+      "stage": "judging",
+      "message": "evaluating candidate 'explanatory' on 26 cases"
+    },
+    {
+      "ts": "2026-11-26T19:47:21+00:00",
+      "stage": "judging",
+      "message": "completed: baseline score 96.2% (25/26); tournament winner 'explanatory'"
+    },
+    {
+      "ts": "2026-11-26T19:47:21+00:00",
+      "stage": "optimization",
+      "message": "started"
+    },
+    {
+      "ts": "2026-11-26T19:47:21+00:00",
+      "stage": "optimization",
+      "message": "iteration 1: diagnosing 1 failure(s)"
+    },
+    {
+      "ts": "2026-11-26T19:47:25+00:00",
+      "stage": "optimization",
+      "message": "iteration 1: applied ['prompt_rule']; re-running 26 cases"
+    },
+    {
+      "ts": "2026-11-26T19:49:41+00:00",
+      "stage": "optimization",
+      "message": "completed: 1 iteration(s); pass threshold 100% reached"
+    },
+    {
+      "ts": "2026-11-26T19:49:41+00:00",
+      "stage": "report",
+      "message": "started: writing the quality report"
+    },
+    {
+      "ts": "2026-11-26T19:49:41+00:00",
+      "stage": "report",
+      "message": "completed: writing the quality report"
+    },
+    {
+      "ts": "2026-11-26T19:49:41+00:00",
+      "stage": null,
+      "message": "completed: final score 100.0% (initial 96.2%)"
+    }
+  ],
+  "error": null,
+  "initial_score": 96.2,
+  "final_score": 100.0,
+  "agent_name": "Meridian Shore HR Assistant",
+  "usage": {
+    "calls": 159,
+    "cache_hits": 39,
+    "prompt_tokens": 173764,
+    "completion_tokens": 12369,
+    "total_tokens": 186133,
+    "budget_tokens": 1500000,
+    "latency_s": 508.78,
+    "by_task": {
+      "intake.profile": {
+        "calls": 3,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 3
+        }
+      },
+      "intake.draft": {
+        "calls": 1,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "intake.finalize": {
+        "calls": 1,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "groundability": {
+        "calls": 2,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 2
+        }
+      },
+      "generator.tools": {
+        "calls": 1,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "generator.prompt.concise": {
+        "calls": 1,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "generator.prompt.explanatory": {
+        "calls": 1,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "evalgen.answerable": {
+        "calls": 6,
+        "tokens": 7815,
+        "latency_s": 18.451,
+        "models": {
+          "gemini-3.5-flash-lite": 6
+        }
+      },
+      "evalgen.multi_doc": {
+        "calls": 1,
+        "tokens": 2173,
+        "latency_s": 4.852,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "evalgen.edge": {
+        "calls": 1,
+        "tokens": 1480,
+        "latency_s": 3.892,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "evalgen.out_of_scope": {
+        "calls": 1,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "runtime.answer": {
+        "calls": 78,
+        "tokens": 134532,
+        "latency_s": 423.835,
+        "models": {
+          "gemma-4-26b-a4b-it": 9,
+          "gemini-3.1-flash-lite": 69
+        }
+      },
+      "judge": {
+        "calls": 60,
+        "tokens": 38922,
+        "latency_s": 53.881,
+        "models": {
+          "gemini-3.5-flash-lite": 60
+        }
+      },
+      "critic.diagnose": {
+        "calls": 1,
+        "tokens": 795,
+        "latency_s": 1.334,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "optimizer.rule": {
+        "calls": 1,
+        "tokens": 416,
+        "latency_s": 2.531,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      }
+    },
+    "model_fallbacks": {
+      "gemma-4-26b-a4b-it -> gemini-3.1-flash-lite": 69
+    }
+  },
+  "artifacts": {
+    "documents": "documents.json",
+    "profiles": "document_profiles.json",
+    "requirements_draft": "requirements_draft.json",
+    "requirements_pre_guard": "requirements_pre_guard.json",
+    "groundability": "groundability.json",
+    "requirements": "requirements.json",
+    "candidate_concise": "candidates/agent_concise.json",
+    "candidate_explanatory": "candidates/agent_explanatory.json",
+    "evals": "evals.json",
+    "tournament": "tournament.json",
+    "scorecard_0": "scorecards/iteration_0.json",
+    "agent_v0": "versions/agent_v0.json",
+    "agent": "agent.json",
+    "agent_v1": "versions/agent_v1.json",
+    "scorecard_1": "scorecards/iteration_1.json",
+    "iteration_log": "iteration_log.json",
+    "change_log": "change_log.json",
+    "scorecard_final": "scorecard_final.json",
+    "report": "report.json",
+    "report_md": "report.md"
+  },
+  "created_at": "2026-11-26T19:42:32+00:00",
+  "updated_at": "2026-11-26T19:49:41+00:00"
+}

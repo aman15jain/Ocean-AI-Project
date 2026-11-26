@@ -1,0 +1,39 @@
+part_no,description,category,compatible_equipment,unit,unit_price_usd,supplier_id,lead_time_days,min_order_qty,stock_status
+MEP-1001,Fuel injector nozzle,Main engine,MAN B&W S50MC-C,piece,1240.00,SUP-01,21,2,in stock
+MEP-1002,Fuel injection pump plunger and barrel,Main engine,MAN B&W S50MC-C,set,6850.00,SUP-01,35,1,on order
+MEP-1003,Cylinder liner O-ring kit,Main engine,MAN B&W S50MC-C,kit,310.00,SUP-01,14,4,in stock
+MEP-1004,Piston ring set (4 rings),Main engine,MAN B&W S50MC-C,set,2150.00,SUP-01,28,1,in stock
+MEP-1005,Exhaust valve spindle,Main engine,MAN B&W S50MC-C,piece,9400.00,SUP-01,45,1,out of stock
+MEP-1006,Starting air valve overhaul kit,Main engine,MAN B&W S50MC-C,kit,780.00,SUP-01,21,1,in stock
+AUX-2001,Turbocharger cartridge assembly,Auxiliary engine,Wartsila 6L20,piece,18500.00,SUP-02,60,1,out of stock
+AUX-2002,Fuel filter element,Auxiliary engine,Wartsila 6L20,piece,42.50,SUP-02,7,10,in stock
+AUX-2003,Lube oil filter element,Auxiliary engine,Wartsila 6L20,piece,38.00,SUP-02,7,10,in stock
+AUX-2004,Cylinder head gasket,Auxiliary engine,Wartsila 6L20,piece,165.00,SUP-02,14,2,in stock
+AUX-2005,Main bearing shell pair,Auxiliary engine,Wartsila 6L20,pair,920.00,SUP-02,30,1,in stock
+AUX-2006,Governor actuator,Auxiliary engine,Wartsila 6L20,piece,7300.00,SUP-02,42,1,on order
+PMP-3001,Mechanical seal for centrifugal pump,Pumps,Alfa Laval LKH-20,piece,560.00,SUP-03,10,2,in stock
+PMP-3002,Impeller bronze 220 mm,Pumps,Alfa Laval LKH-20,piece,1340.00,SUP-03,21,1,in stock
+PMP-3003,Ballast pump shaft sleeve,Pumps,Shinko SVS-200,piece,690.00,SUP-03,18,1,in stock
+PMP-3004,Fire pump wear ring set,Pumps,Shinko SVS-200,set,410.00,SUP-03,18,1,in stock
+PMP-3005,Bilge pump diaphragm,Pumps,Desmi S80,piece,95.00,SUP-03,7,5,in stock
+PUR-4001,Separator bowl disc stack,Purifiers,Alfa Laval MOPX 207,set,4200.00,SUP-03,30,1,in stock
+PUR-4002,Separator major service kit,Purifiers,Alfa Laval MOPX 207,kit,2650.00,SUP-03,21,1,in stock
+PUR-4003,Separator minor service kit,Purifiers,Alfa Laval MOPX 207,kit,880.00,SUP-03,14,2,in stock
+ELE-5001,Circuit breaker 400A,Electrical,Main switchboard,piece,2980.00,SUP-04,25,1,in stock
+ELE-5002,Generator AVR module,Electrical,Leroy-Somer LSA 47.2,piece,1450.00,SUP-04,20,1,in stock
+ELE-5003,LED floodlight 200W marine grade,Electrical,Deck lighting,piece,340.00,SUP-04,10,4,in stock
+ELE-5004,Navigation light lamp 65W,Electrical,Navigation lights,piece,28.00,SUP-04,5,20,in stock
+ELE-5005,Shore power cable 50 m,Electrical,Shore connection,piece,3650.00,SUP-04,35,1,on order
+NAV-6001,GPS antenna,Navigation,Furuno GP-170,piece,890.00,SUP-04,15,1,in stock
+NAV-6002,Radar magnetron,Navigation,Furuno FAR-2117,piece,2350.00,SUP-04,30,1,out of stock
+NAV-6003,VHF handheld radio GMDSS,Navigation,Jotron Tron TR20,piece,610.00,SUP-04,12,2,in stock
+SAF-7001,Immersion suit adult,Safety,LSA equipment,piece,265.00,SUP-05,10,6,in stock
+SAF-7002,Lifejacket SOLAS 150N,Safety,LSA equipment,piece,72.00,SUP-05,7,10,in stock
+SAF-7003,Fire extinguisher CO2 5 kg,Safety,FFA equipment,piece,145.00,SUP-05,10,4,in stock
+SAF-7004,SCBA cylinder 6.8 L carbon,Safety,FFA equipment,piece,820.00,SUP-05,20,2,in stock
+SAF-7005,EPIRB battery pack,Safety,McMurdo E5,piece,310.00,SUP-05,14,1,in stock
+SAF-7006,Lifeboat hook release cable,Safety,Davit system,piece,1180.00,SUP-05,28,1,on order
+DCK-8001,Mooring rope 64 mm x 220 m,Deck,Mooring winch,coil,7600.00,SUP-05,40,1,in stock
+DCK-8002,Hydraulic hose assembly 1 inch,Deck,Deck crane,piece,240.00,SUP-02,10,4,in stock
+DCK-8003,Winch brake lining set,Deck,Mooring winch,set,1960.00,SUP-02,30,1,in stock
+DCK-8004,Hatch cover rubber packing per metre,Deck,Hatch covers,metre,18.50,SUP-05,14,50,in stock

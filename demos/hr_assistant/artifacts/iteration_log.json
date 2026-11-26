@@ -1,0 +1,35 @@
+[
+  {
+    "iteration": 1,
+    "agent_version": 1,
+    "score_before": 96.2,
+    "score_after": 100.0,
+    "accepted": true,
+    "newly_failing": [],
+    "changes": [
+      {
+        "iteration": 1,
+        "failure_category": "prompt_defect",
+        "problem": "1 case(s) failed with evidence in context: answered an out-of-scope question from loosely related passages; refusal policy not enforced",
+        "root_cause": "The instructions lack a clear scoping rule or routing directive instructing the agent to refuse or redirect queries originating from out-of-scope personnel (such as seafarers covered by separate manuals), causing the agent to attempt an answer using loosely related shore-staff policies.",
+        "fix": "added prompt rule: \"Refuse queries from users who identify as out-of-scope personnel, such as seafarers covered by separate manuals, rather than attempting to answer using shore-staff policies.\" (This rule establishes a clear boundary to refuse out-of-scope user queries instead of partially answering them with loosely related information.)",
+        "fix_type": "prompt_rule",
+        "config_path": "prompt_sections.additional_rules",
+        "before": [],
+        "after": [
+          "Refuse queries from users who identify as out-of-scope personnel, such as seafarers covered by separate manuals, rather than attempting to answer using shore-staff policies."
+        ],
+        "addressed_failures": [
+          "TC_19"
+        ],
+        "fixed_cases": [
+          "TC_19"
+        ],
+        "still_failing": [],
+        "score_before": 96.2,
+        "score_after": 100.0,
+        "outcome": "accepted"
+      }
+    ]
+  }
+]

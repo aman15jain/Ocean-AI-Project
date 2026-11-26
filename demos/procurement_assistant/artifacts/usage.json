@@ -1,0 +1,136 @@
+{
+  "calls": 225,
+  "cache_hits": 39,
+  "prompt_tokens": 342986,
+  "completion_tokens": 14631,
+  "total_tokens": 357617,
+  "budget_tokens": 1500000,
+  "latency_s": 1148.01,
+  "by_task": {
+    "intake.profile": {
+      "calls": 3,
+      "tokens": 0,
+      "latency_s": 0.0,
+      "models": {
+        "gemini-3.5-flash-lite": 3
+      }
+    },
+    "intake.draft": {
+      "calls": 1,
+      "tokens": 0,
+      "latency_s": 0.0,
+      "models": {
+        "gemini-3.5-flash-lite": 1
+      }
+    },
+    "intake.finalize": {
+      "calls": 1,
+      "tokens": 0,
+      "latency_s": 0.0,
+      "models": {
+        "gemini-3.5-flash-lite": 1
+      }
+    },
+    "groundability": {
+      "calls": 1,
+      "tokens": 0,
+      "latency_s": 0.0,
+      "models": {
+        "gemini-3.5-flash-lite": 1
+      }
+    },
+    "generator.tools": {
+      "calls": 1,
+      "tokens": 0,
+      "latency_s": 0.0,
+      "models": {
+        "gemini-3.5-flash-lite": 1
+      }
+    },
+    "generator.prompt.explanatory": {
+      "calls": 1,
+      "tokens": 0,
+      "latency_s": 0.0,
+      "models": {
+        "gemini-3.5-flash-lite": 1
+      }
+    },
+    "generator.prompt.concise": {
+      "calls": 1,
+      "tokens": 0,
+      "latency_s": 0.0,
+      "models": {
+        "gemini-3.5-flash-lite": 1
+      }
+    },
+    "evalgen.answerable": {
+      "calls": 7,
+      "tokens": 4480,
+      "latency_s": 4.95,
+      "models": {
+        "gemini-3.5-flash-lite": 7
+      }
+    },
+    "evalgen.multi_doc": {
+      "calls": 1,
+      "tokens": 0,
+      "latency_s": 0.0,
+      "models": {
+        "gemini-3.5-flash-lite": 1
+      }
+    },
+    "evalgen.edge": {
+      "calls": 1,
+      "tokens": 1900,
+      "latency_s": 1.762,
+      "models": {
+        "gemini-3.5-flash-lite": 1
+      }
+    },
+    "evalgen.tool": {
+      "calls": 1,
+      "tokens": 0,
+      "latency_s": 0.0,
+      "models": {
+        "gemini-3.5-flash-lite": 1
+      }
+    },
+    "evalgen.out_of_scope": {
+      "calls": 1,
+      "tokens": 0,
+      "latency_s": 0.0,
+      "models": {
+        "gemini-3.5-flash-lite": 1
+      }
+    },
+    "runtime.tool_plan": {
+      "calls": 106,
+      "tokens": 150821,
+      "latency_s": 590.127,
+      "models": {
+        "gemma-4-26b-a4b-it": 10,
+        "gemini-3.1-flash-lite": 96
+      }
+    },
+    "runtime.answer": {
+      "calls": 52,
+      "tokens": 137859,
+      "latency_s": 512.146,
+      "models": {
+        "gemini-3.1-flash-lite": 50,
+        "gemma-4-26b-a4b-it": 2
+      }
+    },
+    "judge": {
+      "calls": 47,
+      "tokens": 62557,
+      "latency_s": 39.021,
+      "models": {
+        "gemini-3.5-flash-lite": 47
+      }
+    }
+  },
+  "model_fallbacks": {
+    "gemma-4-26b-a4b-it -> gemini-3.1-flash-lite": 146
+  }
+}

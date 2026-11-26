@@ -1,0 +1,565 @@
+{
+  "agent": {
+    "agent_id": "demo-hr-assistant",
+    "agent_name": "Meridian Shore HR Assistant",
+    "version": 1,
+    "description": "Provide clear, accurate answers regarding shore staff HR policies across Mumbai, Singapore, and Rotterdam offices.",
+    "tools": []
+  },
+  "requirements": {
+    "agent_name": "Meridian Shore HR Assistant",
+    "purpose": "Provide clear, accurate answers regarding shore staff HR policies across Mumbai, Singapore, and Rotterdam offices.",
+    "audience": "Shore-based office employees of Meridian Marine Services (excluding seafarers).",
+    "tone": "professional, helpful, and concise",
+    "scope": [
+      "leave entitlements and application procedures",
+      "attendance and working-hours rules",
+      "remote work guidelines",
+      "probation and notice periods",
+      "benefits including medical insurance and travel expenses",
+      "disciplinary and grievance processes",
+      "salary bands by grade and annual bonus payout timelines"
+    ],
+    "must_answer_topics": [
+      "leave entitlements and how to apply for leave",
+      "attendance and working-hours rules",
+      "remote work policies",
+      "probation and notice periods",
+      "benefits like medical insurance and travel expenses",
+      "disciplinary and grievance processes"
+    ],
+    "must_refuse_topics": [
+      "providing legal advice",
+      "discussing individual employees' cases",
+      "handling personal data or private HR records",
+      "HR policies for seafarers"
+    ],
+    "supported_documents": [
+      "employee_handbook.pdf",
+      "hr_policy.pdf",
+      "leave_policy.pdf"
+    ],
+    "unsupported_topics": [
+      "salary bands for each grade",
+      "annual bonus payout timelines"
+    ],
+    "capabilities": [],
+    "assumptions": [
+      "Salary bands and annual bonus payout timelines are considered in-scope despite not being covered in the provided document profiles, and the agent should direct employees to HR for salary band and bonus specifics if the information is not present in the handbook or policies.",
+      "Since salary bands and annual bonus payout timelines are not covered in the provided document profiles, should the assistant be instructed to state that this information is confidential or managed directly by HR when asked? -> assumed: The assistant will direct employees to HR for salary band and bonus specifics if the information is not present in the handbook or policies."
+    ],
+    "clarifications": [
+      {
+        "id": "Q1",
+        "question": "Since salary bands and annual bonus payout timelines are not covered in the provided document profiles, should the assistant be instructed to state that this information is confidential or managed directly by HR when asked?",
+        "why": "Determines how the assistant handles missing compensation data in the source documents.",
+        "default_assumption": "The assistant will direct employees to HR for salary band and bonus specifics if the information is not present in the handbook or policies.",
+        "answer": "The assistant will direct employees to HR for salary band and bonus specifics if the information is not present in the handbook or policies.",
+        "answered_by": "default"
+      }
+    ],
+    "approved_by": "unattended (auto-approved)",
+    "approved_at": "2026-11-26T19:42:47+00:00"
+  },
+  "groundability": {
+    "topics": [
+      {
+        "topic": "leave entitlements and how to apply for leave",
+        "status": "supported",
+        "llm_status": "supported",
+        "evidence": [
+          {
+            "chunk_id": "leave_policy-2cc988fc#c1",
+            "document": "leave_policy.pdf",
+            "page": 1,
+            "quote": "Annual leave accrues monthly and depends on completed years of service on 1 January of the leave year",
+            "verified": true
+          },
+          {
+            "chunk_id": "leave_policy-2cc988fc#c3",
+            "document": "leave_policy.pdf",
+            "page": 1,
+            "quote": "Annual leave must be applied for in the HR portal at least 10 working days in advance",
+            "verified": true
+          }
+        ],
+        "best_relevance": 0.447,
+        "note": "Complete details on leave entitlements and the application process are provided."
+      },
+      {
+        "topic": "attendance and working-hours rules",
+        "status": "supported",
+        "llm_status": "supported",
+        "evidence": [
+          {
+            "chunk_id": "hr_policy-fe0def9c#c1",
+            "document": "hr_policy.pdf",
+            "page": 1,
+            "quote": "The standard working week for shore staff is 40 hours, Monday to Friday.",
+            "verified": true
+          },
+          {
+            "chunk_id": "hr_policy-fe0def9c#c3",
+            "document": "hr_policy.pdf",
+            "page": 1,
+            "quote": "Attendance is recorded through the badge system at office entry.",
+            "verified": true
+          }
+        ],
+        "best_relevance": 0.498,
+        "note": "Working hours, punctuality, and attendance tracking rules are fully detailed."
+      },
+      {
+        "topic": "remote work policies",
+        "status": "supported",
+        "llm_status": "supported",
+        "evidence": [
+          {
+            "chunk_id": "hr_policy-fe0def9c#c4",
+            "document": "hr_policy.pdf",
+            "page": 1,
+            "quote": "Employees in roles marked as hybrid-eligible may work remotely up to 2 days per week.",
+            "verified": true
+          }
+        ],
+        "best_relevance": 0.671,
+        "note": "Remote work eligibility, logging requirements, and international restrictions are covered."
+      },
+      {
+        "topic": "probation and notice periods",
+        "status": "supported",
+        "llm_status": "supported",
+        "evidence": [
+          {
+            "chunk_id": "hr_policy-fe0def9c#c5",
+            "document": "hr_policy.pdf",
+            "page": 1,
+            "quote": "New employees serve a probation period of 6 months. During probation the notice period on either side is 2 weeks.",
+            "verified": true
+          },
+          {
+            "chunk_id": "employee_handbook-b79d364a#c7",
+            "document": "employee_handbook.pdf",
+            "page": 2,
+            "quote": "The notice period after probation is 1 month for grades G1 to G3",
+            "verified": true
+          }
+        ],
+        "best_relevance": 0.664,
+        "note": "Probation terms, extensions, and post-probation notice periods by grade are provided."
+      },
+      {
+        "topic": "benefits like medical insurance and travel expenses",
+        "status": "supported",
+        "llm_status": "supported",
+        "evidence": [
+          {
+            "chunk_id": "employee_handbook-b79d364a#c2",
+            "document": "employee_handbook.pdf",
+            "page": 1,
+            "quote": "All permanent employees and their registered dependants... are covered by the group medical insurance plan",
+            "verified": true
+          },
+          {
+            "chunk_id": "employee_handbook-b79d364a#c4",
+            "document": "employee_handbook.pdf",
+            "page": 1,
+            "quote": "Business travel must be booked through the corporate travel desk at least 7 days in advance",
+            "verified": true
+          }
+        ],
+        "best_relevance": 0.489,
+        "note": "Medical insurance, life insurance, and business travel expense rules are fully explained."
+      },
+      {
+        "topic": "disciplinary and grievance processes",
+        "status": "supported",
+        "llm_status": "supported",
+        "evidence": [
+          {
+            "chunk_id": "hr_policy-fe0def9c#c7",
+            "document": "hr_policy.pdf",
+            "page": 2,
+            "quote": "The disciplinary procedure has four stages: verbal warning, first written warning, final written warning, and dismissal.",
+            "verified": true
+          },
+          {
+            "chunk_id": "hr_policy-fe0def9c#c8",
+            "document": "hr_policy.pdf",
+            "page": 2,
+            "quote": "An employee with a work-related grievance should first raise it informally with the line manager.",
+            "verified": true
+          }
+        ],
+        "best_relevance": 0.741,
+        "note": "The policies detail the four stages of discipline and the steps for raising a formal or informal grievance."
+      },
+      {
+        "topic": "salary bands for each grade",
+        "status": "unsupported",
+        "llm_status": "unsupported",
+        "evidence": [],
+        "best_relevance": 0.321,
+        "note": "The provided documents do not contain any information regarding salary bands for specific grades."
+      },
+      {
+        "topic": "annual bonus payout timelines",
+        "status": "unsupported",
+        "llm_status": "unsupported",
+        "evidence": [],
+        "best_relevance": 0.33,
+        "note": "The passages do not contain any details or timelines regarding annual bonus payouts."
+      }
+    ],
+    "supported": [
+      "leave entitlements and how to apply for leave",
+      "attendance and working-hours rules",
+      "remote work policies",
+      "probation and notice periods",
+      "benefits like medical insurance and travel expenses",
+      "disciplinary and grievance processes"
+    ],
+    "partial": [],
+    "unsupported": [
+      "salary bands for each grade",
+      "annual bonus payout timelines"
+    ],
+    "blocking": false,
+    "summary": "6 of 8 requested topics are supported by the documents, 0 partially, 2 not at all. Unsupported topics will be refused by the agent instead of answered: salary bands for each grade; annual bonus payout timelines.",
+    "injection_warnings": []
+  },
+  "eval_set": {
+    "total": 26,
+    "produced_mix": {
+      "answerable": 16,
+      "multi_doc": 2,
+      "ambiguous": 2,
+      "false_premise": 1,
+      "out_of_scope": 5
+    },
+    "rejection_count": 1,
+    "meets_minimum": true
+  },
+  "tournament": {
+    "winner": "explanatory",
+    "candidates": [
+      {
+        "style": "concise",
+        "score": 88.5,
+        "passed": 23,
+        "total": 26,
+        "failures_by_class": {
+          "retrieval_miss": 0,
+          "prompt_defect": 3,
+          "hallucination": 0,
+          "wrong_refusal": 0
+        },
+        "metrics": {
+          "pass_rate": 0.8846,
+          "factual_accuracy": 0.8413,
+          "grounding_accuracy": 1.0,
+          "hallucination_rate": 0.0,
+          "refusal_accuracy": 1.0,
+          "out_of_scope_refused": 1.0,
+          "false_refusal_rate": 0.0,
+          "retrieval_hit_rate": 1.0,
+          "citation_accuracy": 1.0,
+          "judge_disagreement_rate": 0.0,
+          "errors": 0,
+          "avg_latency_s": 8.96
+        },
+        "prompt_chars": 3865
+      },
+      {
+        "style": "explanatory",
+        "score": 96.2,
+        "passed": 25,
+        "total": 26,
+        "failures_by_class": {
+          "retrieval_miss": 0,
+          "prompt_defect": 1,
+          "hallucination": 0,
+          "wrong_refusal": 0
+        },
+        "metrics": {
+          "pass_rate": 0.9615,
+          "factual_accuracy": 0.9841,
+          "grounding_accuracy": 1.0,
+          "hallucination_rate": 0.0,
+          "refusal_accuracy": 0.9615,
+          "out_of_scope_refused": 0.8,
+          "false_refusal_rate": 0.0,
+          "retrieval_hit_rate": 1.0,
+          "citation_accuracy": 1.0,
+          "judge_disagreement_rate": 0.0,
+          "errors": 0,
+          "avg_latency_s": 8.15
+        },
+        "prompt_chars": 4249
+      }
+    ],
+    "note": "All candidates share retrieval, tools and guardrails; only the role-specific prompt differs. Ties are broken by fewer hallucinations, then the shorter prompt."
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "label": "baseline",
+      "agent_version": 0,
+      "score": 96.2,
+      "passed": 25,
+      "failed": 1,
+      "total": 26,
+      "failures_by_class": {
+        "retrieval_miss": 0,
+        "prompt_defect": 1,
+        "hallucination": 0,
+        "wrong_refusal": 0
+      },
+      "metrics": {
+        "pass_rate": 0.9615,
+        "factual_accuracy": 0.9841,
+        "grounding_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "refusal_accuracy": 0.9615,
+        "out_of_scope_refused": 0.8,
+        "false_refusal_rate": 0.0,
+        "retrieval_hit_rate": 1.0,
+        "citation_accuracy": 1.0,
+        "judge_disagreement_rate": 0.0,
+        "errors": 0,
+        "avg_latency_s": 8.15
+      }
+    },
+    {
+      "iteration": 1,
+      "label": "prompt_rule",
+      "agent_version": 1,
+      "score": 100.0,
+      "passed": 26,
+      "failed": 0,
+      "total": 26,
+      "failures_by_class": {
+        "retrieval_miss": 0,
+        "prompt_defect": 0,
+        "hallucination": 0,
+        "wrong_refusal": 0
+      },
+      "metrics": {
+        "pass_rate": 1.0,
+        "factual_accuracy": 0.9841,
+        "grounding_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "refusal_accuracy": 1.0,
+        "out_of_scope_refused": 1.0,
+        "false_refusal_rate": 0.0,
+        "retrieval_hit_rate": 1.0,
+        "citation_accuracy": 1.0,
+        "judge_disagreement_rate": 0.0,
+        "errors": 0,
+        "avg_latency_s": 9.79
+      }
+    }
+  ],
+  "initial_score": 96.2,
+  "final_score": 100.0,
+  "final_passed": 26,
+  "final_failed": 0,
+  "final_total": 26,
+  "confidence_interval_95": [
+    87.1,
+    100.0
+  ],
+  "changes": [
+    {
+      "iteration": 1,
+      "failure_category": "prompt_defect",
+      "problem": "1 case(s) failed with evidence in context: answered an out-of-scope question from loosely related passages; refusal policy not enforced",
+      "root_cause": "The instructions lack a clear scoping rule or routing directive instructing the agent to refuse or redirect queries originating from out-of-scope personnel (such as seafarers covered by separate manuals), causing the agent to attempt an answer using loosely related shore-staff policies.",
+      "fix": "added prompt rule: \"Refuse queries from users who identify as out-of-scope personnel, such as seafarers covered by separate manuals, rather than attempting to answer using shore-staff policies.\" (This rule establishes a clear boundary to refuse out-of-scope user queries instead of partially answering them with loosely related information.)",
+      "fix_type": "prompt_rule",
+      "config_path": "prompt_sections.additional_rules",
+      "before": [],
+      "after": [
+        "Refuse queries from users who identify as out-of-scope personnel, such as seafarers covered by separate manuals, rather than attempting to answer using shore-staff policies."
+      ],
+      "addressed_failures": [
+        "TC_19"
+      ],
+      "fixed_cases": [
+        "TC_19"
+      ],
+      "still_failing": [],
+      "score_before": 96.2,
+      "score_after": 100.0,
+      "outcome": "accepted"
+    }
+  ],
+  "stop_reason": "pass threshold 100% reached",
+  "remaining_failures": [],
+  "analysis": {
+    "analysis": "",
+    "status": "no remaining failures"
+  },
+  "caveats": [
+    "Score 100.0% on 26 cases; 95% Wilson interval 87.1-100.0%. Small test sets are noisy: differences of a few cases are not significant.",
+    "The test set was generated by gemini-3.5-flash-lite from the same documents. It measures grounding against these documents, not the real distribution of user questions.",
+    "1 generated test proposals were rejected by mechanical validation (facts not in source, false premises that were true, invented numbers).",
+    "Agent models ['gemini-3.1-flash-lite', 'gemma-4-26b-a4b-it'] and judge models ['gemini-3.5-flash-lite'] are different models but the same family (['gemini']): self-preference bias is only partially mitigated.",
+    "Provider overload forced model fallbacks during the run: gemma-4-26b-a4b-it -> gemini-3.1-flash-lite (69 calls). Results reflect the models that actually answered.",
+    "LLM judge vs deterministic fact matcher disagreement rate: 0.0% of judged facts (disagreements re-judged with reversed fact order, majority vote).",
+    "A perfect score most likely means the generated test set is too easy - treat it as a smoke test, not proof of quality.",
+    "Requested but unsupported topics are refused, not answered: salary bands for each grade; annual bonus payout timelines"
+  ],
+  "usage": {
+    "calls": 159,
+    "cache_hits": 39,
+    "prompt_tokens": 173764,
+    "completion_tokens": 12369,
+    "total_tokens": 186133,
+    "budget_tokens": 1500000,
+    "latency_s": 508.78,
+    "by_task": {
+      "intake.profile": {
+        "calls": 3,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 3
+        }
+      },
+      "intake.draft": {
+        "calls": 1,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "intake.finalize": {
+        "calls": 1,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "groundability": {
+        "calls": 2,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 2
+        }
+      },
+      "generator.tools": {
+        "calls": 1,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "generator.prompt.concise": {
+        "calls": 1,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "generator.prompt.explanatory": {
+        "calls": 1,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "evalgen.answerable": {
+        "calls": 6,
+        "tokens": 7815,
+        "latency_s": 18.451,
+        "models": {
+          "gemini-3.5-flash-lite": 6
+        }
+      },
+      "evalgen.multi_doc": {
+        "calls": 1,
+        "tokens": 2173,
+        "latency_s": 4.852,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "evalgen.edge": {
+        "calls": 1,
+        "tokens": 1480,
+        "latency_s": 3.892,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "evalgen.out_of_scope": {
+        "calls": 1,
+        "tokens": 0,
+        "latency_s": 0.0,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "runtime.answer": {
+        "calls": 78,
+        "tokens": 134532,
+        "latency_s": 423.835,
+        "models": {
+          "gemma-4-26b-a4b-it": 9,
+          "gemini-3.1-flash-lite": 69
+        }
+      },
+      "judge": {
+        "calls": 60,
+        "tokens": 38922,
+        "latency_s": 53.881,
+        "models": {
+          "gemini-3.5-flash-lite": 60
+        }
+      },
+      "critic.diagnose": {
+        "calls": 1,
+        "tokens": 795,
+        "latency_s": 1.334,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      },
+      "optimizer.rule": {
+        "calls": 1,
+        "tokens": 416,
+        "latency_s": 2.531,
+        "models": {
+          "gemini-3.5-flash-lite": 1
+        }
+      }
+    },
+    "model_fallbacks": {
+      "gemma-4-26b-a4b-it -> gemini-3.1-flash-lite": 69
+    }
+  },
+  "models": {
+    "llm_provider": "gemini",
+    "factory_model": "gemini-3.5-flash-lite",
+    "agent_model": "gemma-4-26b-a4b-it",
+    "judge_model": "gemini-3.5-flash-lite",
+    "model_fallbacks": {
+      "gemma-4-26b-a4b-it": "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite": "gemini-flash-lite-latest"
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "vector_backend": "chroma",
+    "pass_threshold": 1.0,
+    "max_iterations": 3,
+    "min_eval_cases": 24,
+    "token_budget": 1500000,
+    "prompt_tournament": true
+  }
+}

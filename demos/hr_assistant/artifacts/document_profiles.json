@@ -1,0 +1,96 @@
+[
+  {
+    "filename": "employee_handbook.pdf",
+    "doc_type": "pdf",
+    "n_pages": 2,
+    "n_chars": 3734,
+    "columns": [],
+    "n_rows": 0,
+    "injection_flags": [],
+    "summary": "This document is the 2025 employee handbook for shore office staff at Meridian Marine Services. It outlines benefits, everyday processes, onboarding, and HR support for employees.",
+    "topics": [
+      "new employee onboarding process",
+      "group medical insurance plan",
+      "group term life insurance",
+      "retirement savings and pensions",
+      "business travel and expenses",
+      "learning and development budget",
+      "IT and information security",
+      "employee assistance wellbeing programme",
+      "leaving the company notice periods",
+      "HR contacts and helpdesk"
+    ],
+    "key_entities": [
+      "Meridian Marine Services",
+      "Provident Fund",
+      "Employee Assistance Programme",
+      "USD 15,000 hospitalisation cover",
+      "USD 1,200 learning budget"
+    ],
+    "document_kind": "handbook"
+  },
+  {
+    "filename": "hr_policy.pdf",
+    "doc_type": "pdf",
+    "n_pages": 2,
+    "n_chars": 3916,
+    "columns": [],
+    "n_rows": 0,
+    "injection_flags": [],
+    "summary": "This document outlines the human resources policies for shore-based staff at Meridian Marine Services, effective April 2025. It covers working hours, remote work, probation, code of conduct, and disciplinary and grievance procedures across offices in Mumbai, Singapore, and Rotterdam.",
+    "topics": [
+      "working hours and schedules",
+      "flexible working arrangements",
+      "overtime compensation rules",
+      "attendance and punctuality tracking",
+      "unplanned absence reporting",
+      "hybrid remote work policy",
+      "probation period guidelines",
+      "conflict of interest declarations",
+      "gifts and compliance rules",
+      "disciplinary procedure stages",
+      "grievance procedure steps"
+    ],
+    "key_entities": [
+      "HR-POL-001",
+      "Meridian Marine Services",
+      "Mumbai",
+      "Singapore",
+      "Rotterdam",
+      "Speak-Up hotline"
+    ],
+    "document_kind": "policy"
+  },
+  {
+    "filename": "leave_policy.pdf",
+    "doc_type": "pdf",
+    "n_pages": 2,
+    "n_chars": 3297,
+    "columns": [],
+    "n_rows": 0,
+    "injection_flags": [],
+    "summary": "This document outlines the shore staff leave policy for Meridian Marine Services effective January 2025. It details entitlements, application procedures, and rules for annual, sick, parental, bereavement, public holiday, and unpaid leave.",
+    "topics": [
+      "annual leave entitlement",
+      "applying for annual leave",
+      "annual leave carry forward",
+      "leave encashment on termination",
+      "paid sick leave policy",
+      "maternity leave entitlement",
+      "paternity and partner leave",
+      "adoption leave guidelines",
+      "bereavement leave entitlement",
+      "public holidays and compensatory time",
+      "unpaid leave and sabbatical"
+    ],
+    "key_entities": [
+      "HR-POL-004",
+      "Meridian Marine Services",
+      "Mumbai office",
+      "Singapore office",
+      "Rotterdam office",
+      "Finance Director"
+    ],
+    "document_kind": "policy"
+  }
+]

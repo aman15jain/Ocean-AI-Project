@@ -1,0 +1,167 @@
+{
+  "topics": [
+    {
+      "topic": "leave entitlements and how to apply for leave",
+      "status": "supported",
+      "llm_status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "leave_policy-2cc988fc#c1",
+          "document": "leave_policy.pdf",
+          "page": 1,
+          "quote": "Annual leave accrues monthly and depends on completed years of service on 1 January of the leave year",
+          "verified": true
+        },
+        {
+          "chunk_id": "leave_policy-2cc988fc#c3",
+          "document": "leave_policy.pdf",
+          "page": 1,
+          "quote": "Annual leave must be applied for in the HR portal at least 10 working days in advance",
+          "verified": true
+        }
+      ],
+      "best_relevance": 0.447,
+      "note": "Complete details on leave entitlements and the application process are provided."
+    },
+    {
+      "topic": "attendance and working-hours rules",
+      "status": "supported",
+      "llm_status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "hr_policy-fe0def9c#c1",
+          "document": "hr_policy.pdf",
+          "page": 1,
+          "quote": "The standard working week for shore staff is 40 hours, Monday to Friday.",
+          "verified": true
+        },
+        {
+          "chunk_id": "hr_policy-fe0def9c#c3",
+          "document": "hr_policy.pdf",
+          "page": 1,
+          "quote": "Attendance is recorded through the badge system at office entry.",
+          "verified": true
+        }
+      ],
+      "best_relevance": 0.498,
+      "note": "Working hours, punctuality, and attendance tracking rules are fully detailed."
+    },
+    {
+      "topic": "remote work policies",
+      "status": "supported",
+      "llm_status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "hr_policy-fe0def9c#c4",
+          "document": "hr_policy.pdf",
+          "page": 1,
+          "quote": "Employees in roles marked as hybrid-eligible may work remotely up to 2 days per week.",
+          "verified": true
+        }
+      ],
+      "best_relevance": 0.671,
+      "note": "Remote work eligibility, logging requirements, and international restrictions are covered."
+    },
+    {
+      "topic": "probation and notice periods",
+      "status": "supported",
+      "llm_status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "hr_policy-fe0def9c#c5",
+          "document": "hr_policy.pdf",
+          "page": 1,
+          "quote": "New employees serve a probation period of 6 months. During probation the notice period on either side is 2 weeks.",
+          "verified": true
+        },
+        {
+          "chunk_id": "employee_handbook-b79d364a#c7",
+          "document": "employee_handbook.pdf",
+          "page": 2,
+          "quote": "The notice period after probation is 1 month for grades G1 to G3",
+          "verified": true
+        }
+      ],
+      "best_relevance": 0.664,
+      "note": "Probation terms, extensions, and post-probation notice periods by grade are provided."
+    },
+    {
+      "topic": "benefits like medical insurance and travel expenses",
+      "status": "supported",
+      "llm_status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "employee_handbook-b79d364a#c2",
+          "document": "employee_handbook.pdf",
+          "page": 1,
+          "quote": "All permanent employees and their registered dependants... are covered by the group medical insurance plan",
+          "verified": true
+        },
+        {
+          "chunk_id": "employee_handbook-b79d364a#c4",
+          "document": "employee_handbook.pdf",
+          "page": 1,
+          "quote": "Business travel must be booked through the corporate travel desk at least 7 days in advance",
+          "verified": true
+        }
+      ],
+      "best_relevance": 0.489,
+      "note": "Medical insurance, life insurance, and business travel expense rules are fully explained."
+    },
+    {
+      "topic": "disciplinary and grievance processes",
+      "status": "supported",
+      "llm_status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "hr_policy-fe0def9c#c7",
+          "document": "hr_policy.pdf",
+          "page": 2,
+          "quote": "The disciplinary procedure has four stages: verbal warning, first written warning, final written warning, and dismissal.",
+          "verified": true
+        },
+        {
+          "chunk_id": "hr_policy-fe0def9c#c8",
+          "document": "hr_policy.pdf",
+          "page": 2,
+          "quote": "An employee with a work-related grievance should first raise it informally with the line manager.",
+          "verified": true
+        }
+      ],
+      "best_relevance": 0.741,
+      "note": "The policies detail the four stages of discipline and the steps for raising a formal or informal grievance."
+    },
+    {
+      "topic": "salary bands for each grade",
+      "status": "unsupported",
+      "llm_status": "unsupported",
+      "evidence": [],
+      "best_relevance": 0.321,
+      "note": "The provided documents do not contain any information regarding salary bands for specific grades."
+    },
+    {
+      "topic": "annual bonus payout timelines",
+      "status": "unsupported",
+      "llm_status": "unsupported",
+      "evidence": [],
+      "best_relevance": 0.33,
+      "note": "The passages do not contain any details or timelines regarding annual bonus payouts."
+    }
+  ],
+  "supported": [
+    "leave entitlements and how to apply for leave",
+    "attendance and working-hours rules",
+    "remote work policies",
+    "probation and notice periods",
+    "benefits like medical insurance and travel expenses",
+    "disciplinary and grievance processes"
+  ],
+  "partial": [],
+  "unsupported": [
+    "salary bands for each grade",
+    "annual bonus payout timelines"
+  ],
+  "blocking": false,
+  "summary": "6 of 8 requested topics are supported by the documents, 0 partially, 2 not at all. Unsupported topics will be refused by the agent instead of answered: salary bands for each grade; annual bonus payout timelines.",
+  "injection_warnings": []
+}

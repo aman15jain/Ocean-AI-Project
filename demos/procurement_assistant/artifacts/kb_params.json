@@ -1,0 +1,15 @@
+{
+  "kb": {
+    "chunk_size": 750,
+    "chunk_overlap": 110,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "rationale": "median paragraph length 299 chars -> chunk_size 750 with 110 overlap"
+  },
+  "retrieval": {
+    "strategy": "hybrid",
+    "top_k": 6,
+    "min_relevance": 0.15,
+    "query_rewrite": false,
+    "rationale": "CSV present, 97 identifier-like codes -> hybrid retrieval; 3 documents -> top_k 6"
+  }
+}

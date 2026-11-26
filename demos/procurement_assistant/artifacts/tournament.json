@@ -1,0 +1,60 @@
+{
+  "winner": "explanatory",
+  "candidates": [
+    {
+      "style": "concise",
+      "score": 88.5,
+      "passed": 23,
+      "total": 26,
+      "failures_by_class": {
+        "retrieval_miss": 0,
+        "prompt_defect": 3,
+        "hallucination": 0,
+        "wrong_refusal": 0
+      },
+      "metrics": {
+        "pass_rate": 0.8846,
+        "factual_accuracy": 0.8857,
+        "grounding_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "refusal_accuracy": 0.9615,
+        "out_of_scope_refused": 0.8,
+        "false_refusal_rate": 0.0,
+        "retrieval_hit_rate": 1.0,
+        "citation_accuracy": 0.9524,
+        "judge_disagreement_rate": 0.1515,
+        "errors": 0,
+        "avg_latency_s": 27.6
+      },
+      "prompt_chars": 4337
+    },
+    {
+      "style": "explanatory",
+      "score": 100.0,
+      "passed": 26,
+      "total": 26,
+      "failures_by_class": {
+        "retrieval_miss": 0,
+        "prompt_defect": 0,
+        "hallucination": 0,
+        "wrong_refusal": 0
+      },
+      "metrics": {
+        "pass_rate": 1.0,
+        "factual_accuracy": 1.0,
+        "grounding_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "refusal_accuracy": 1.0,
+        "out_of_scope_refused": 1.0,
+        "false_refusal_rate": 0.0,
+        "retrieval_hit_rate": 1.0,
+        "citation_accuracy": 1.0,
+        "judge_disagreement_rate": 0.1176,
+        "errors": 0,
+        "avg_latency_s": 21.37
+      },
+      "prompt_chars": 4569
+    }
+  ],
+  "note": "All candidates share retrieval, tools and guardrails; only the role-specific prompt differs. Ties are broken by fewer hallucinations, then the shorter prompt."
+}

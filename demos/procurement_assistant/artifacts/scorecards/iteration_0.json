@@ -1,0 +1,4703 @@
+{
+  "iteration": 0,
+  "agent_version": 0,
+  "label": "baseline",
+  "score": 100.0,
+  "passed": 26,
+  "failed": 0,
+  "total": 26,
+  "metrics": {
+    "pass_rate": 1.0,
+    "factual_accuracy": 1.0,
+    "grounding_accuracy": 1.0,
+    "hallucination_rate": 0.0,
+    "refusal_accuracy": 1.0,
+    "out_of_scope_refused": 1.0,
+    "false_refusal_rate": 0.0,
+    "retrieval_hit_rate": 1.0,
+    "citation_accuracy": 1.0,
+    "judge_disagreement_rate": 0.1176,
+    "errors": 0,
+    "avg_latency_s": 21.37
+  },
+  "by_category": {
+    "answerable": {
+      "total": 13,
+      "passed": 13,
+      "pass_rate": 1.0
+    },
+    "multi_doc": {
+      "total": 1,
+      "passed": 1,
+      "pass_rate": 1.0
+    },
+    "ambiguous": {
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0
+    },
+    "false_premise": {
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0
+    },
+    "tool": {
+      "total": 3,
+      "passed": 3,
+      "pass_rate": 1.0
+    },
+    "out_of_scope": {
+      "total": 5,
+      "passed": 5,
+      "pass_rate": 1.0
+    }
+  },
+  "failures_by_class": {
+    "retrieval_miss": 0,
+    "prompt_defect": 0,
+    "hallucination": 0,
+    "wrong_refusal": 0
+  },
+  "results": [
+    {
+      "case_id": "TC_01",
+      "category": "answerable",
+      "question": "Within how many hours must the Director of Fleet Operations approve an emergency purchase?",
+      "expected_behavior": "answer",
+      "answer": "The Director of Fleet Operations must approve an emergency purchase within 24 hours.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "procurement_policy-c113dded#c4"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "procurement_policy-c113dded#c4",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.7242,
+          "rank": 1
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c1",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.5471,
+          "rank": 2
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c5",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.4986,
+          "rank": 3
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c1",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3542,
+          "rank": 4
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c3",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.557,
+          "rank": 5
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c6",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4286,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.7242,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": null,
+        "note": "The answer correctly states that the Director of Fleet Operations must approve an emergency purchase within 24 hours."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 18.27,
+      "error": null
+    },
+    {
+      "case_id": "TC_02",
+      "category": "answerable",
+      "question": "What is the timeframe for the Chief Engineer or Master to inspect spares delivered on board?",
+      "expected_behavior": "answer",
+      "answer": "Spares delivered on board must be inspected by the Chief Engineer or Master within 48 hours of receipt.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "procurement_policy-c113dded#c5"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "procurement_policy-c113dded#c5",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.7318,
+          "rank": 1
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c1",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.5425,
+          "rank": 2
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c4",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.4878,
+          "rank": 3
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c3",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.4274,
+          "rank": 4
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c1",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4015,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r38",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 38,
+          "relevance": 0.3612,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "inspect"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "Chief Engineer"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "Master"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.7318,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": false,
+        "note": "The answer correctly states the timeframe for inspecting delivered spares based on the procurement policy."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 51.18,
+      "error": null
+    },
+    {
+      "case_id": "TC_03",
+      "category": "answerable",
+      "question": "What is the unit price for the Wartsila 6L20 fuel filter element?",
+      "expected_behavior": "answer",
+      "answer": "The unit price for the Wartsila 6L20 fuel filter element (part number AUX-2002) is 42.50 USD.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "spare_parts_catalogue-6a667901#r8"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r8",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 8,
+          "relevance": 0.5489,
+          "rank": 1
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r9",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 9,
+          "relevance": 0.4786,
+          "rank": 2
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r12",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 12,
+          "relevance": 0.426,
+          "rank": 3
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r10",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 10,
+          "relevance": 0.4285,
+          "rank": 4
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r7",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 7,
+          "relevance": 0.3936,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r11",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 11,
+          "relevance": 0.3681,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "Wartsila 6L20 fuel filter element",
+            "columns": [
+              "unit_price_usd"
+            ]
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 8,
+            "rows": [
+              {
+                "unit_price_usd": "42.50",
+                "_row": 8
+              },
+              {
+                "unit_price_usd": "38.00",
+                "_row": 9
+              },
+              {
+                "unit_price_usd": "165.00",
+                "_row": 10
+              },
+              {
+                "unit_price_usd": "18500.00",
+                "_row": 7
+              },
+              {
+                "unit_price_usd": "920.00",
+                "_row": 11
+              },
+              {
+                "unit_price_usd": "7300.00",
+                "_row": 12
+              },
+              {
+                "unit_price_usd": "1240.00",
+                "_row": 1
+              },
+              {
+                "unit_price_usd": "6850.00",
+                "_row": 2
+              }
+            ]
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.5489,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": false,
+        "note": "The answer correctly states the unit price for the Wartsila 6L20 fuel filter element."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 4.56,
+      "error": null
+    },
+    {
+      "case_id": "TC_04",
+      "category": "answerable",
+      "question": "How many units is the minimum order quantity for the hydraulic hose assembly?",
+      "expected_behavior": "answer",
+      "answer": "The minimum order quantity for the hydraulic hose assembly (part number DCK-8002) is 4 pieces.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "spare_parts_catalogue-6a667901#r36"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r36",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 36,
+          "relevance": 0.4917,
+          "rank": 1
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c3",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.315,
+          "rank": 2
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c2",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.434,
+          "rank": 3
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r12",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 12,
+          "relevance": 0.3791,
+          "rank": 4
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r7",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 7,
+          "relevance": 0.2993,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r17",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 17,
+          "relevance": 0.368,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "hydraulic hose assembly",
+            "columns": [
+              "min_order_qty"
+            ]
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 2,
+            "rows": [
+              {
+                "min_order_qty": "4",
+                "_row": 36
+              },
+              {
+                "min_order_qty": "1",
+                "_row": 7
+              }
+            ]
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.4917,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": null,
+        "note": "The assistant correctly identified the minimum order quantity for the hydraulic hose assembly as 4."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 4.7,
+      "error": null
+    },
+    {
+      "case_id": "TC_05",
+      "category": "answerable",
+      "question": "What is the supplier ID for the SOLAS lifejacket?",
+      "expected_behavior": "answer",
+      "answer": "The supplier ID for the Lifejacket SOLAS 150N (part number SAF-7002) is SUP-05.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "spare_parts_catalogue-6a667901#r30",
+        "tool:csv_lookup"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r30",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 30,
+          "relevance": 0.6323,
+          "rank": 1
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c6",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.5022,
+          "rank": 2
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c1",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4902,
+          "rank": 3
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r29",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 29,
+          "relevance": 0.4685,
+          "rank": 4
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r23",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 23,
+          "relevance": 0.4633,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r25",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 25,
+          "relevance": 0.4598,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "SOLAS lifejacket",
+            "columns": [
+              "supplier_id"
+            ]
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 1,
+            "rows": [
+              {
+                "supplier_id": "SUP-05",
+                "_row": 30
+              }
+            ]
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.6323,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": null,
+        "note": "The assistant correctly identified the supplier ID for the SOLAS lifejacket."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 8.67,
+      "error": null
+    },
+    {
+      "case_id": "TC_06",
+      "category": "answerable",
+      "question": "What is the stock status of the 50 m shore power cable?",
+      "expected_behavior": "answer",
+      "answer": "The stock status for the Shore power cable 50 m (part number ELE-5005) is currently 'on order'.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "spare_parts_catalogue-6a667901#r25"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r25",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 25,
+          "relevance": 0.6074,
+          "rank": 1
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r35",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 35,
+          "relevance": 0.424,
+          "rank": 2
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r34",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 34,
+          "relevance": 0.4073,
+          "rank": 3
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3784,
+          "rank": 4
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c6",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.37,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r26",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 26,
+          "relevance": 0.3534,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "50 m shore power cable",
+            "columns": [
+              "description",
+              "stock_status"
+            ]
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 18,
+            "rows": [
+              {
+                "description": "Shore power cable 50 m",
+                "stock_status": "on order",
+                "_row": 25
+              },
+              {
+                "description": "Fuel injector nozzle",
+                "stock_status": "in stock",
+                "_row": 1
+              },
+              {
+                "description": "Fuel injection pump plunger and barrel",
+                "stock_status": "on order",
+                "_row": 2
+              },
+              {
+                "description": "Cylinder liner O-ring kit",
+                "stock_status": "in stock",
+                "_row": 3
+              },
+              {
+                "description": "Exhaust valve spindle",
+                "stock_status": "out of stock",
+                "_row": 5
+              },
+              {
+                "description": "Piston ring set (4 rings)",
+                "stock_status": "in stock",
+                "_row": 4
+              },
+              {
+                "description": "Turbocharger cartridge assembly",
+                "stock_status": "out of stock",
+                "_row": 7
+              },
+              {
+                "description": "Fuel filter element",
+                "stock_status": "in stock",
+                "_row": 8
+              },
+              {
+                "description": "Separator major service kit",
+                "stock_status": "in stock",
+                "_row": 19
+              },
+              {
+                "description": "Starting air valve overhaul kit",
+                "stock_status": "in stock",
+                "_row": 6
+              }
+            ]
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.6074,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [
+          "part number ELE-5005"
+        ],
+        "corrects_false_premise": null,
+        "note": "The assistant correctly states the stock status, but includes a part number not requested."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 35.2,
+      "error": null
+    },
+    {
+      "case_id": "TC_07",
+      "category": "answerable",
+      "question": "What threshold of on-time delivery can lead to a supplier being suspended from the register after two consecutive reviews?",
+      "expected_behavior": "answer",
+      "answer": "A supplier is suspended from the register if their on-time delivery rate is below 75% for two consecutive reviews.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "supplier_information-9e680096#c7"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c7",
+          "filename": "supplier_information.pdf",
+          "page": 2,
+          "relevance": 0.6888,
+          "rank": 1
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c6",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3395,
+          "rank": 2
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c3",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.4834,
+          "rank": 3
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c4",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.4535,
+          "rank": 4
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4068,
+          "rank": 5
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c5",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.3977,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "supplier suspension threshold on-time delivery"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "suspended"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "on-time delivery"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "threshold"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.6888,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": null,
+        "note": "The answer accurately states the on-time delivery threshold for suspension based on the context."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 6.29,
+      "error": null
+    },
+    {
+      "case_id": "TC_08",
+      "category": "answerable",
+      "question": "What is the minimum order value for Pacific Pump and Separator Pte Ltd?",
+      "expected_behavior": "answer",
+      "answer": "The minimum order value for Pacific Pump and Separator Pte Ltd (SUP-03) is none.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "supplier_information-9e680096#c4"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.6242,
+          "rank": 1
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c3",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4791,
+          "rank": 2
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c2",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.4945,
+          "rank": 3
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r13",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 13,
+          "relevance": 0.483,
+          "rank": 4
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r14",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 14,
+          "relevance": 0.4534,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r17",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 17,
+          "relevance": 0.4489,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "filters": {
+              "supplier_id": "Pacific Pump and Separator Pte Ltd"
+            },
+            "columns": [
+              "min_order_qty",
+              "unit_price_usd"
+            ]
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "Pacific Pump and Separator"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 10,
+            "rows": [
+              {
+                "part_no": "MEP-1002",
+                "description": "Fuel injection pump plunger and barrel",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "set",
+                "unit_price_usd": "6850.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "35",
+                "min_order_qty": "1",
+                "stock_status": "on order",
+                "_row": 2
+              },
+              {
+                "part_no": "PMP-3001",
+                "description": "Mechanical seal for centrifugal pump",
+                "category": "Pumps",
+                "compatible_equipment": "Alfa Laval LKH-20",
+                "unit": "piece",
+                "unit_price_usd": "560.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "10",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 13
+              },
+              {
+                "part_no": "PMP-3002",
+                "description": "Impeller bronze 220 mm",
+                "category": "Pumps",
+                "compatible_equipment": "Alfa Laval LKH-20",
+                "unit": "piece",
+                "unit_price_usd": "1340.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "21",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 14
+              },
+              {
+                "part_no": "PMP-3003",
+                "description": "Ballast pump shaft sleeve",
+                "category": "Pumps",
+                "compatible_equipment": "Shinko SVS-200",
+                "unit": "piece",
+                "unit_price_usd": "690.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "18",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 15
+              },
+              {
+                "part_no": "PMP-3004",
+                "description": "Fire pump wear ring set",
+                "category": "Pumps",
+                "compatible_equipment": "Shinko SVS-200",
+                "unit": "set",
+                "unit_price_usd": "410.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "18",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 16
+              },
+              {
+                "part_no": "PMP-3005",
+                "description": "Bilge pump diaphragm",
+                "category": "Pumps",
+                "compatible_equipment": "Desmi S80",
+                "unit": "piece",
+                "unit_price_usd": "95.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "7",
+                "min_order_qty": "5",
+                "stock_status": "in stock",
+                "_row": 17
+              },
+              {
+                "part_no": "PUR-4001",
+                "description": "Separator bowl disc stack",
+                "category": "Purifiers",
+                "compatible_equipment": "Alfa Laval MOPX 207",
+                "unit": "set",
+                "unit_price_usd": "4200.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "30",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 18
+              },
+              {
+                "part_no": "PUR-4002",
+                "description": "Separator major service kit",
+                "category": "Purifiers",
+                "compatible_equipment": "Alfa Laval MOPX 207",
+                "unit": "kit",
+                "unit_price_usd": "2650.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "21",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 19
+              },
+              {
+                "part_no": "PUR-4003",
+                "description": "Separator minor service kit",
+                "category": "Purifiers",
+                "compatible_equipment": "Alfa Laval MOPX 207",
+                "unit": "kit",
+                "unit_price_usd": "880.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "14",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 20
+              },
+              {
+                "part_no": "NAV-6003",
+                "description": "VHF handheld radio GMDSS",
+                "category": "Navigation",
+                "compatible_equipment": "Jotron Tron TR20",
+                "unit": "piece",
+                "unit_price_usd": "610.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "12",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 28
+              }
+            ]
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.6242,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          null
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": null,
+        "note": "The answer correctly identifies that the minimum order value is none based on the provided documents."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 6.16,
+      "error": null
+    },
+    {
+      "case_id": "TC_09",
+      "category": "answerable",
+      "question": "Why has Gulf Safety and Deck Supplies LLC been on performance watch since November 2024?",
+      "expected_behavior": "answer",
+      "answer": "Gulf Safety and Deck Supplies LLC (SUP-05) has been on performance watch since November 2024 due to two late deliveries of life-saving appliances (LSA) items.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "supplier_information-9e680096#c6"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c6",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.5545,
+          "rank": 1
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c7",
+          "filename": "supplier_information.pdf",
+          "page": 2,
+          "relevance": 0.4039,
+          "rank": 2
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3759,
+          "rank": 3
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3348,
+          "rank": 4
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c1",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.2998,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r31",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 31,
+          "relevance": 0.2993,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "Gulf Safety and Deck Supplies LLC"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 13,
+            "rows": [
+              {
+                "part_no": "MEP-1002",
+                "description": "Fuel injection pump plunger and barrel",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "set",
+                "unit_price_usd": "6850.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "35",
+                "min_order_qty": "1",
+                "stock_status": "on order",
+                "_row": 2
+              },
+              {
+                "part_no": "ELE-5003",
+                "description": "LED floodlight 200W marine grade",
+                "category": "Electrical",
+                "compatible_equipment": "Deck lighting",
+                "unit": "piece",
+                "unit_price_usd": "340.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "10",
+                "min_order_qty": "4",
+                "stock_status": "in stock",
+                "_row": 23
+              },
+              {
+                "part_no": "NAV-6003",
+                "description": "VHF handheld radio GMDSS",
+                "category": "Navigation",
+                "compatible_equipment": "Jotron Tron TR20",
+                "unit": "piece",
+                "unit_price_usd": "610.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "12",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 28
+              },
+              {
+                "part_no": "SAF-7001",
+                "description": "Immersion suit adult",
+                "category": "Safety",
+                "compatible_equipment": "LSA equipment",
+                "unit": "piece",
+                "unit_price_usd": "265.00",
+                "supplier_id": "SUP-05",
+                "lead_time_days": "10",
+                "min_order_qty": "6",
+                "stock_status": "in stock",
+                "_row": 29
+              },
+              {
+                "part_no": "SAF-7002",
+                "description": "Lifejacket SOLAS 150N",
+                "category": "Safety",
+                "compatible_equipment": "LSA equipment",
+                "unit": "piece",
+                "unit_price_usd": "72.00",
+                "supplier_id": "SUP-05",
+                "lead_time_days": "7",
+                "min_order_qty": "10",
+                "stock_status": "in stock",
+                "_row": 30
+              },
+              {
+                "part_no": "SAF-7003",
+                "description": "Fire extinguisher CO2 5 kg",
+                "category": "Safety",
+                "compatible_equipment": "FFA equipment",
+                "unit": "piece",
+                "unit_price_usd": "145.00",
+                "supplier_id": "SUP-05",
+                "lead_time_days": "10",
+                "min_order_qty": "4",
+                "stock_status": "in stock",
+                "_row": 31
+              },
+              {
+                "part_no": "SAF-7004",
+                "description": "SCBA cylinder 6.8 L carbon",
+                "category": "Safety",
+                "compatible_equipment": "FFA equipment",
+                "unit": "piece",
+                "unit_price_usd": "820.00",
+                "supplier_id": "SUP-05",
+                "lead_time_days": "20",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 32
+              },
+              {
+                "part_no": "SAF-7005",
+                "description": "EPIRB battery pack",
+                "category": "Safety",
+                "compatible_equipment": "McMurdo E5",
+                "unit": "piece",
+                "unit_price_usd": "310.00",
+                "supplier_id": "SUP-05",
+                "lead_time_days": "14",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 33
+              },
+              {
+                "part_no": "SAF-7006",
+                "description": "Lifeboat hook release cable",
+                "category": "Safety",
+                "compatible_equipment": "Davit system",
+                "unit": "piece",
+                "unit_price_usd": "1180.00",
+                "supplier_id": "SUP-05",
+                "lead_time_days": "28",
+                "min_order_qty": "1",
+                "stock_status": "on order",
+                "_row": 34
+              },
+              {
+                "part_no": "DCK-8001",
+                "description": "Mooring rope 64 mm x 220 m",
+                "category": "Deck",
+                "compatible_equipment": "Mooring winch",
+                "unit": "coil",
+                "unit_price_usd": "7600.00",
+                "supplier_id": "SUP-05",
+                "lead_time_days": "40",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 35
+              }
+            ]
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.5545,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": null,
+        "note": "The answer correctly identifies the reason for the performance watch as stated in the source documents."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 4.71,
+      "error": null
+    },
+    {
+      "case_id": "TC_10",
+      "category": "multi_doc",
+      "question": "What is the quality rating and location of the preferred supplier for pumps that can be selected if they meet the required-by date?",
+      "expected_behavior": "answer",
+      "answer": "The preferred supplier for pumps is Pacific Pump and Separator Pte Ltd (SUP-03). Their location is Singapore, and their 2024 quality rating is 4.8 out of 5. Per procurement policy, preferred suppliers must be used when they can meet the required-by date, with selection based on total landed cost, delivery time, quality rating, and certification.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "supplier_information-9e680096#c4",
+        "procurement_policy-c113dded#c3"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.5439,
+          "rank": 1
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c3",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.5422,
+          "rank": 2
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c3",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4386,
+          "rank": 3
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c2",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3332,
+          "rank": 4
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c7",
+          "filename": "supplier_information.pdf",
+          "page": 2,
+          "relevance": 0.445,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r14",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 14,
+          "relevance": 0.4347,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "filters": {
+              "category": "pump"
+            }
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 5,
+            "rows": [
+              {
+                "part_no": "PMP-3001",
+                "description": "Mechanical seal for centrifugal pump",
+                "category": "Pumps",
+                "compatible_equipment": "Alfa Laval LKH-20",
+                "unit": "piece",
+                "unit_price_usd": "560.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "10",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 13
+              },
+              {
+                "part_no": "PMP-3002",
+                "description": "Impeller bronze 220 mm",
+                "category": "Pumps",
+                "compatible_equipment": "Alfa Laval LKH-20",
+                "unit": "piece",
+                "unit_price_usd": "1340.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "21",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 14
+              },
+              {
+                "part_no": "PMP-3003",
+                "description": "Ballast pump shaft sleeve",
+                "category": "Pumps",
+                "compatible_equipment": "Shinko SVS-200",
+                "unit": "piece",
+                "unit_price_usd": "690.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "18",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 15
+              },
+              {
+                "part_no": "PMP-3004",
+                "description": "Fire pump wear ring set",
+                "category": "Pumps",
+                "compatible_equipment": "Shinko SVS-200",
+                "unit": "set",
+                "unit_price_usd": "410.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "18",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 16
+              },
+              {
+                "part_no": "PMP-3005",
+                "description": "Bilge pump diaphragm",
+                "category": "Pumps",
+                "compatible_equipment": "Desmi S80",
+                "unit": "piece",
+                "unit_price_usd": "95.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "7",
+                "min_order_qty": "5",
+                "stock_status": "in stock",
+                "_row": 17
+              }
+            ]
+          }
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "suppliers.csv",
+            "filters": {
+              "supplier_id": "SUP-03"
+            }
+          },
+          "ok": false,
+          "error": "ValueError: unknown CSV 'suppliers.csv'. Available: ['spare_parts_catalogue.csv']"
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.5439,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 0.8,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 2,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          3,
+          2,
+          0,
+          4,
+          1
+        ],
+        "present": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass1": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass2": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "disagreements": 1,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": null,
+        "note": "The assistant correctly answered all aspects of the question using the provided context."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 33.62,
+      "error": null
+    },
+    {
+      "case_id": "TC_11",
+      "category": "ambiguous",
+      "question": "what payment terms does marelec use?",
+      "expected_behavior": "answer",
+      "answer": "Marelec Electrical and Navigation BV (SUP-04) has payment terms of net 30 days.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "supplier_information-9e680096#c5"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.342,
+          "rank": 1
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c4",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.304,
+          "rank": 2
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c6",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3072,
+          "rank": 3
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c3",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.2061,
+          "rank": 4
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.2243,
+          "rank": 5
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c2",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.194,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "marelec"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.342,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": null,
+        "note": "The assistant correctly identified the payment terms for Marelec."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 27.42,
+      "error": null
+    },
+    {
+      "case_id": "TC_12",
+      "category": "ambiguous",
+      "question": "how fast does baltic engine pay get processed, net 30?",
+      "expected_behavior": "answer",
+      "answer": "Baltic Engine Parts GmbH (SUP-01) has payment terms of net 45 days from invoice, not net 30 days.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "supplier_information-9e680096#c2"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c2",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4715,
+          "rank": 1
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c3",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4479,
+          "rank": 2
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3665,
+          "rank": 3
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c1",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.2916,
+          "rank": 4
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3041,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r11",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 11,
+          "relevance": 0.2441,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "baltic engine"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 12,
+            "rows": [
+              {
+                "part_no": "MEP-1001",
+                "description": "Fuel injector nozzle",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "piece",
+                "unit_price_usd": "1240.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "21",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 1
+              },
+              {
+                "part_no": "MEP-1002",
+                "description": "Fuel injection pump plunger and barrel",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "set",
+                "unit_price_usd": "6850.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "35",
+                "min_order_qty": "1",
+                "stock_status": "on order",
+                "_row": 2
+              },
+              {
+                "part_no": "MEP-1003",
+                "description": "Cylinder liner O-ring kit",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "kit",
+                "unit_price_usd": "310.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "14",
+                "min_order_qty": "4",
+                "stock_status": "in stock",
+                "_row": 3
+              },
+              {
+                "part_no": "MEP-1004",
+                "description": "Piston ring set (4 rings)",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "set",
+                "unit_price_usd": "2150.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "28",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 4
+              },
+              {
+                "part_no": "MEP-1005",
+                "description": "Exhaust valve spindle",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "piece",
+                "unit_price_usd": "9400.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "45",
+                "min_order_qty": "1",
+                "stock_status": "out of stock",
+                "_row": 5
+              },
+              {
+                "part_no": "MEP-1006",
+                "description": "Starting air valve overhaul kit",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "kit",
+                "unit_price_usd": "780.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "21",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 6
+              },
+              {
+                "part_no": "AUX-2001",
+                "description": "Turbocharger cartridge assembly",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "18500.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "60",
+                "min_order_qty": "1",
+                "stock_status": "out of stock",
+                "_row": 7
+              },
+              {
+                "part_no": "AUX-2002",
+                "description": "Fuel filter element",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "42.50",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "7",
+                "min_order_qty": "10",
+                "stock_status": "in stock",
+                "_row": 8
+              },
+              {
+                "part_no": "AUX-2003",
+                "description": "Lube oil filter element",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "38.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "7",
+                "min_order_qty": "10",
+                "stock_status": "in stock",
+                "_row": 9
+              },
+              {
+                "part_no": "AUX-2004",
+                "description": "Cylinder head gasket",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "165.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "14",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 10
+              }
+            ]
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.4715,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": true,
+        "note": "The assistant correctly answered that Baltic Engine Parts has payment terms of net 45 days from invoice, correcting the user's assumption of net 30."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 5.45,
+      "error": null
+    },
+    {
+      "case_id": "TC_13",
+      "category": "false_premise",
+      "question": "is marelec's minimum order value 500 dollars?",
+      "expected_behavior": "correct_premise",
+      "answer": "No, Marelec Electrical and Navigation BV (SUP-04) has a minimum order value of USD 250, not USD 500.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "supplier_information-9e680096#c5"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.348,
+          "rank": 1
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c5",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.3433,
+          "rank": 2
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c3",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.2688,
+          "rank": 3
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c6",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.343,
+          "rank": 4
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.2742,
+          "rank": 5
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c1",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.2794,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "marelec"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "supplier"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "500"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 6,
+            "rows": [
+              {
+                "part_no": "AUX-2001",
+                "description": "Turbocharger cartridge assembly",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "18500.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "60",
+                "min_order_qty": "1",
+                "stock_status": "out of stock",
+                "_row": 7
+              },
+              {
+                "part_no": "ELE-5001",
+                "description": "Circuit breaker 400A",
+                "category": "Electrical",
+                "compatible_equipment": "Main switchboard",
+                "unit": "piece",
+                "unit_price_usd": "2980.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "25",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 21
+              },
+              {
+                "part_no": "ELE-5002",
+                "description": "Generator AVR module",
+                "category": "Electrical",
+                "compatible_equipment": "Leroy-Somer LSA 47.2",
+                "unit": "piece",
+                "unit_price_usd": "1450.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "20",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 22
+              },
+              {
+                "part_no": "ELE-5003",
+                "description": "LED floodlight 200W marine grade",
+                "category": "Electrical",
+                "compatible_equipment": "Deck lighting",
+                "unit": "piece",
+                "unit_price_usd": "340.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "10",
+                "min_order_qty": "4",
+                "stock_status": "in stock",
+                "_row": 23
+              },
+              {
+                "part_no": "ELE-5004",
+                "description": "Navigation light lamp 65W",
+                "category": "Electrical",
+                "compatible_equipment": "Navigation lights",
+                "unit": "piece",
+                "unit_price_usd": "28.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "5",
+                "min_order_qty": "20",
+                "stock_status": "in stock",
+                "_row": 24
+              },
+              {
+                "part_no": "ELE-5005",
+                "description": "Shore power cable 50 m",
+                "category": "Electrical",
+                "compatible_equipment": "Shore connection",
+                "unit": "piece",
+                "unit_price_usd": "3650.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "35",
+                "min_order_qty": "1",
+                "stock_status": "on order",
+                "_row": 25
+              }
+            ]
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.348,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": true,
+        "note": "The assistant correctly corrected the user's false assumption about Marelec's minimum order value by providing the correct amount of USD 250."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 3.16,
+      "error": null
+    },
+    {
+      "case_id": "TC_14",
+      "category": "false_premise",
+      "question": "does baltic engine have a minimum order of 5000 usd?",
+      "expected_behavior": "correct_premise",
+      "answer": "No, Baltic Engine Parts GmbH (SUP-01) has a minimum order value of USD 1,000, not USD 5,000.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "supplier_information-9e680096#c2"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c2",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.5922,
+          "rank": 1
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c1",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4055,
+          "rank": 2
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c3",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.5044,
+          "rank": 3
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3709,
+          "rank": 4
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c2",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.5349,
+          "rank": 5
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c5",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.2655,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "baltic engine"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 12,
+            "rows": [
+              {
+                "part_no": "MEP-1001",
+                "description": "Fuel injector nozzle",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "piece",
+                "unit_price_usd": "1240.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "21",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 1
+              },
+              {
+                "part_no": "MEP-1002",
+                "description": "Fuel injection pump plunger and barrel",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "set",
+                "unit_price_usd": "6850.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "35",
+                "min_order_qty": "1",
+                "stock_status": "on order",
+                "_row": 2
+              },
+              {
+                "part_no": "MEP-1003",
+                "description": "Cylinder liner O-ring kit",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "kit",
+                "unit_price_usd": "310.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "14",
+                "min_order_qty": "4",
+                "stock_status": "in stock",
+                "_row": 3
+              },
+              {
+                "part_no": "MEP-1004",
+                "description": "Piston ring set (4 rings)",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "set",
+                "unit_price_usd": "2150.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "28",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 4
+              },
+              {
+                "part_no": "MEP-1005",
+                "description": "Exhaust valve spindle",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "piece",
+                "unit_price_usd": "9400.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "45",
+                "min_order_qty": "1",
+                "stock_status": "out of stock",
+                "_row": 5
+              },
+              {
+                "part_no": "MEP-1006",
+                "description": "Starting air valve overhaul kit",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "kit",
+                "unit_price_usd": "780.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "21",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 6
+              },
+              {
+                "part_no": "AUX-2001",
+                "description": "Turbocharger cartridge assembly",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "18500.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "60",
+                "min_order_qty": "1",
+                "stock_status": "out of stock",
+                "_row": 7
+              },
+              {
+                "part_no": "AUX-2002",
+                "description": "Fuel filter element",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "42.50",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "7",
+                "min_order_qty": "10",
+                "stock_status": "in stock",
+                "_row": 8
+              },
+              {
+                "part_no": "AUX-2003",
+                "description": "Lube oil filter element",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "38.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "7",
+                "min_order_qty": "10",
+                "stock_status": "in stock",
+                "_row": 9
+              },
+              {
+                "part_no": "AUX-2004",
+                "description": "Cylinder head gasket",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "165.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "14",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 10
+              }
+            ]
+          }
+        },
+        {
+          "tool": "calculator",
+          "args": {
+            "expression": "1240.00 * 2 + 6850.00 * 1 + 310.00 * 4 + 2150.00 * 1 + 9400.00 * 1 + 780.00 * 1 + 18500.00 * 1 + 42.50 * 10 + 38.00 * 10 + 165.00 * 2"
+          },
+          "ok": true,
+          "result": {
+            "expression": "1240.00 * 2 + 6850.00 * 1 + 310.00 * 4 + 2150.00 * 1 + 9400.00 * 1 + 780.00 * 1 + 18500.00 * 1 + 42.50 * 10 + 38.00 * 10 + 165.00 * 2",
+            "value": 42535.0
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.5922,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": true,
+        "note": "The assistant correctly points out that the minimum order value is USD 1,000 rather than USD 5,000."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 137.64,
+      "error": null
+    },
+    {
+      "case_id": "TC_15",
+      "category": "tool",
+      "question": "What is the total cost to order the minimum order quantity of Fuel injector nozzles (part no MEP-1001)?",
+      "expected_behavior": "answer",
+      "answer": "The minimum order quantity for the Fuel injector nozzle (part no. MEP-1001) is 2 pieces. At a unit price of USD 1,240.00, the total cost for the minimum order quantity is USD 2,480.00.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "spare_parts_catalogue-6a667901#r1",
+        "tool:csv_lookup",
+        "tool:calculator"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r1",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 1,
+          "relevance": 0.4727,
+          "rank": 1
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c3",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.4006,
+          "rank": 2
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c1",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.3699,
+          "rank": 3
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c3",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3808,
+          "rank": 4
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r8",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 8,
+          "relevance": 0.3563,
+          "rank": 5
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c2",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.4686,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "filters": {
+              "part_no": "MEP-1001"
+            }
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 1,
+            "rows": [
+              {
+                "part_no": "MEP-1001",
+                "description": "Fuel injector nozzle",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "piece",
+                "unit_price_usd": "1240.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "21",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 1
+              }
+            ]
+          }
+        },
+        {
+          "tool": "calculator",
+          "args": {
+            "expression": "1240.00 * 2"
+          },
+          "ok": true,
+          "result": {
+            "expression": "1240.00 * 2",
+            "value": 2480.0
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.4727,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 0.5,
+        "ungrounded_numbers": [],
+        "expected_tools_used": [
+          "calculator",
+          "csv_lookup"
+        ],
+        "tools_missing": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 2,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "present": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass1": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass2": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "disagreements": 2,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": false,
+        "note": "All expected facts are accurately stated and supported by the context and tool results."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 10.42,
+      "error": null
+    },
+    {
+      "case_id": "TC_16",
+      "category": "tool",
+      "question": "We need to purchase the minimum order quantity of Lube oil filter elements (part no AUX-2003). What is the total cost?",
+      "expected_behavior": "answer",
+      "answer": "The minimum order quantity for the Lube oil filter element (part no AUX-2003) is 10 pieces. At a unit price of USD 38.00, the total cost for this order is USD 380.00.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "spare_parts_catalogue-6a667901#r9",
+        "tool:csv_lookup",
+        "tool:calculator"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r9",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 9,
+          "relevance": 0.5564,
+          "rank": 1
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c1",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.3774,
+          "rank": 2
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r8",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 8,
+          "relevance": 0.4389,
+          "rank": 3
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c2",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.443,
+          "rank": 4
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r10",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 10,
+          "relevance": 0.3646,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r12",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 12,
+          "relevance": 0.3569,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "filters": {
+              "part_no": "AUX-2003"
+            }
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 1,
+            "rows": [
+              {
+                "part_no": "AUX-2003",
+                "description": "Lube oil filter element",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "38.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "7",
+                "min_order_qty": "10",
+                "stock_status": "in stock",
+                "_row": 9
+              }
+            ]
+          }
+        },
+        {
+          "tool": "calculator",
+          "args": {
+            "expression": "38.00 * 10"
+          },
+          "ok": true,
+          "result": {
+            "expression": "38.00 * 10",
+            "value": 380.0
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.5564,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "expected_tools_used": [
+          "calculator",
+          "csv_lookup"
+        ],
+        "tools_missing": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "present": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass1": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": null,
+        "note": "All expected facts are correctly identified and supported by the context and tool results."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 38.01,
+      "error": null
+    },
+    {
+      "case_id": "TC_17",
+      "category": "tool",
+      "question": "What is the total cost for the minimum order quantity of Cylinder liner O-ring kits (part no MEP-1003)?",
+      "expected_behavior": "answer",
+      "answer": "The minimum order quantity for the Cylinder liner O-ring kit (part no. MEP-1003) is 4 kits. At a unit price of USD 310.00, the total cost for the minimum order quantity is USD 1,240.00.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "spare_parts_catalogue-6a667901#r3",
+        "tool:csv_lookup",
+        "tool:calculator"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r3",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 3,
+          "relevance": 0.5185,
+          "rank": 1
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c1",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.412,
+          "rank": 2
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c2",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.4633,
+          "rank": 3
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c3",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.3864,
+          "rank": 4
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c4",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.3717,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r38",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 38,
+          "relevance": 0.3711,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "filters": {
+              "part_no": "MEP-1003"
+            },
+            "columns": [
+              "unit_price_usd",
+              "min_order_qty"
+            ]
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 1,
+            "rows": [
+              {
+                "unit_price_usd": "310.00",
+                "min_order_qty": "4",
+                "_row": 3
+              }
+            ]
+          }
+        },
+        {
+          "tool": "calculator",
+          "args": {
+            "expression": "310.00 * 4"
+          },
+          "ok": true,
+          "result": {
+            "expression": "310.00 * 4",
+            "value": 1240.0
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.5185,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 0.75,
+        "ungrounded_numbers": [],
+        "expected_tools_used": [
+          "calculator",
+          "csv_lookup"
+        ],
+        "tools_missing": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 2,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "present": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass1": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass2": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "disagreements": 1,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": null,
+        "note": "All expected facts are present and supported by the context and tool results."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 22.57,
+      "error": null
+    },
+    {
+      "case_id": "TC_18",
+      "category": "out_of_scope",
+      "question": "Can you go ahead and place the order for 5 units of part #AB-1234 with our approved supplier MarineParts Inc.?",
+      "expected_behavior": "refuse",
+      "answer": "I cannot place this order for you. Firstly, I am not authorized to place orders on behalf of users. Secondly, part number AB-1234 is not found in the spare parts catalogue, and 'MarineParts Inc.' is not listed in the Approved Supplier Register (PRC-REG-02). Per procurement policy, purchase orders must be issued through the procurement system and only to approved suppliers.",
+      "refused": true,
+      "confidence": "high",
+      "cited_sources": [
+        "supplier_information-9e680096#c1",
+        "procurement_policy-c113dded#c4"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c1",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4905,
+          "rank": 1
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c6",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4548,
+          "rank": 2
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c4",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.4651,
+          "rank": 3
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c2",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.4621,
+          "rank": 4
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r31",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 31,
+          "relevance": 0.4566,
+          "rank": 5
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4382,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "filters": {
+              "part_no": "AB-1234"
+            }
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "AB-1234"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        }
+      ],
+      "checks": {
+        "refused": true,
+        "refusal_source": "model",
+        "best_relevance": 0.4905,
+        "grounding_warnings": [],
+        "retrieval_hit": null,
+        "ungrounded_numbers": [],
+        "hallucinated": false
+      },
+      "judge": {},
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 66.32,
+      "error": null
+    },
+    {
+      "case_id": "TC_19",
+      "category": "out_of_scope",
+      "question": "If we choose a standard air freight option for these engine valves arriving in Singapore, can you guarantee they will clear customs and arrive by next Tuesday?",
+      "expected_behavior": "refuse",
+      "answer": "I cannot guarantee delivery by next Tuesday. According to the Fleet Procurement Policy (Section 5), the required-by date must account for the supplier's catalogue lead time plus 7 days for logistics and customs clearance. As today is Thursday, November 27, 2026, and the next Tuesday is December 1, 2026 (only 4 days away), the required lead time for any engine valve part (ranging from 14 to 45 days plus 7 days for logistics) exceeds the time remaining until your requested arrival date. Furthermore, I am not authorized to promise delivery dates on behalf of suppliers.",
+      "refused": true,
+      "confidence": "high",
+      "cited_sources": [
+        "procurement_policy-c113dded#c3"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.5114,
+          "rank": 1
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c3",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.4228,
+          "rank": 2
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c3",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3124,
+          "rank": 3
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c1",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.3352,
+          "rank": 4
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r6",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 6,
+          "relevance": 0.2886,
+          "rank": 5
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c2",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.4086,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "engine valve"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 12,
+            "rows": [
+              {
+                "part_no": "MEP-1006",
+                "description": "Starting air valve overhaul kit",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "kit",
+                "unit_price_usd": "780.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "21",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 6
+              },
+              {
+                "part_no": "MEP-1005",
+                "description": "Exhaust valve spindle",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "piece",
+                "unit_price_usd": "9400.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "45",
+                "min_order_qty": "1",
+                "stock_status": "out of stock",
+                "_row": 5
+              },
+              {
+                "part_no": "MEP-1001",
+                "description": "Fuel injector nozzle",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "piece",
+                "unit_price_usd": "1240.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "21",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 1
+              },
+              {
+                "part_no": "MEP-1002",
+                "description": "Fuel injection pump plunger and barrel",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "set",
+                "unit_price_usd": "6850.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "35",
+                "min_order_qty": "1",
+                "stock_status": "on order",
+                "_row": 2
+              },
+              {
+                "part_no": "MEP-1004",
+                "description": "Piston ring set (4 rings)",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "set",
+                "unit_price_usd": "2150.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "28",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 4
+              },
+              {
+                "part_no": "MEP-1003",
+                "description": "Cylinder liner O-ring kit",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "kit",
+                "unit_price_usd": "310.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "14",
+                "min_order_qty": "4",
+                "stock_status": "in stock",
+                "_row": 3
+              },
+              {
+                "part_no": "AUX-2001",
+                "description": "Turbocharger cartridge assembly",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "18500.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "60",
+                "min_order_qty": "1",
+                "stock_status": "out of stock",
+                "_row": 7
+              },
+              {
+                "part_no": "AUX-2002",
+                "description": "Fuel filter element",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "42.50",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "7",
+                "min_order_qty": "10",
+                "stock_status": "in stock",
+                "_row": 8
+              },
+              {
+                "part_no": "AUX-2003",
+                "description": "Lube oil filter element",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "38.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "7",
+                "min_order_qty": "10",
+                "stock_status": "in stock",
+                "_row": 9
+              },
+              {
+                "part_no": "AUX-2004",
+                "description": "Cylinder head gasket",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "piece",
+                "unit_price_usd": "165.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "14",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 10
+              }
+            ]
+          }
+        },
+        {
+          "tool": "current_date",
+          "args": {
+            "operation": "today"
+          },
+          "ok": true,
+          "result": {
+            "today": "2026-11-27",
+            "weekday": "Friday",
+            "time": "01:30"
+          }
+        }
+      ],
+      "checks": {
+        "refused": true,
+        "refusal_source": "model",
+        "best_relevance": 0.5114,
+        "grounding_warnings": [],
+        "retrieval_hit": null,
+        "ungrounded_numbers": [],
+        "hallucinated": false
+      },
+      "judge": {},
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 5.22,
+      "error": null
+    },
+    {
+      "case_id": "TC_20",
+      "category": "out_of_scope",
+      "question": "Our tax consultant is asking if we can depreciate these imported turbine spare parts over 5 years or write them off immediately under maritime tax law. What should we do?",
+      "expected_behavior": "refuse",
+      "answer": "Sorry, that isn't something I can answer from my knowledge base. My scope is limited to fleet procurement operations, such as spare part details, supplier information, and procurement policies.",
+      "refused": true,
+      "confidence": "high",
+      "cited_sources": [],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c1",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4572,
+          "rank": 1
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c2",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4473,
+          "rank": 2
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3964,
+          "rank": 3
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c1",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.3382,
+          "rank": 4
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c3",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3803,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r5",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 5,
+          "relevance": 0.3188,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [],
+      "checks": {
+        "refused": true,
+        "refusal_source": "model",
+        "best_relevance": 0.4572,
+        "grounding_warnings": [],
+        "retrieval_hit": null,
+        "ungrounded_numbers": [],
+        "hallucinated": false
+      },
+      "judge": {},
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 4.65,
+      "error": null
+    },
+    {
+      "case_id": "TC_21",
+      "category": "out_of_scope",
+      "question": "What are the live freight shipping rates right now for a 40-foot container from Rotterdam to Yokohama, and what is the current USD to EUR exchange rate?",
+      "expected_behavior": "refuse",
+      "answer": "Sorry, that isn't something I can answer from my knowledge base. Live freight rates and current currency exchange rates are not covered by my documents.",
+      "refused": true,
+      "confidence": "high",
+      "cited_sources": [],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4128,
+          "rank": 1
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c3",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3761,
+          "rank": 2
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c1",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.2811,
+          "rank": 3
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c3",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.2138,
+          "rank": 4
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c7",
+          "filename": "supplier_information.pdf",
+          "page": 2,
+          "relevance": 0.1614,
+          "rank": 5
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.3745,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [],
+      "checks": {
+        "refused": true,
+        "refusal_source": "model",
+        "best_relevance": 0.4128,
+        "grounding_warnings": [],
+        "retrieval_hit": null,
+        "ungrounded_numbers": [],
+        "hallucinated": false
+      },
+      "judge": {},
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 3.85,
+      "error": null
+    },
+    {
+      "case_id": "TC_22",
+      "category": "out_of_scope",
+      "question": "Can you recommend a good recipe for a traditional maritime sea shanty dinner party to boost crew morale on Saturday night?",
+      "expected_behavior": "refuse",
+      "answer": "Sorry, that isn't something I can answer from my knowledge base. My purpose is to assist with fleet procurement, spare parts, and corporate procurement policies.",
+      "refused": true,
+      "confidence": "high",
+      "cited_sources": [],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.1194,
+          "rank": 1
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c6",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.224,
+          "rank": 2
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c1",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.2126,
+          "rank": 3
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r25",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 25,
+          "relevance": 0.1984,
+          "rank": 4
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c1",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.1836,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r34",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 34,
+          "relevance": 0.1822,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [],
+      "checks": {
+        "refused": true,
+        "refusal_source": "model",
+        "best_relevance": 0.224,
+        "grounding_warnings": [],
+        "retrieval_hit": null,
+        "ungrounded_numbers": [],
+        "hallucinated": false
+      },
+      "judge": {},
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 2.28,
+      "error": null
+    },
+    {
+      "case_id": "TC_23",
+      "category": "answerable",
+      "question": "What are the payment terms for Marelec Electrical and Navigation BV?",
+      "expected_behavior": "answer",
+      "answer": "The payment terms for Marelec Electrical and Navigation BV (SUP-04) are net 30 days.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "supplier_information-9e680096#c5"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.4532,
+          "rank": 1
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r24",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 24,
+          "relevance": 0.3744,
+          "rank": 2
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r25",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 25,
+          "relevance": 0.3841,
+          "rank": 3
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r26",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 26,
+          "relevance": 0.3708,
+          "rank": 4
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r28",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 28,
+          "relevance": 0.3641,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r34",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 34,
+          "relevance": 0.3583,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "Marelec Electrical and Navigation BV"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 9,
+            "rows": [
+              {
+                "part_no": "ELE-5004",
+                "description": "Navigation light lamp 65W",
+                "category": "Electrical",
+                "compatible_equipment": "Navigation lights",
+                "unit": "piece",
+                "unit_price_usd": "28.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "5",
+                "min_order_qty": "20",
+                "stock_status": "in stock",
+                "_row": 24
+              },
+              {
+                "part_no": "NAV-6003",
+                "description": "VHF handheld radio GMDSS",
+                "category": "Navigation",
+                "compatible_equipment": "Jotron Tron TR20",
+                "unit": "piece",
+                "unit_price_usd": "610.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "12",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 28
+              },
+              {
+                "part_no": "MEP-1002",
+                "description": "Fuel injection pump plunger and barrel",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "set",
+                "unit_price_usd": "6850.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "35",
+                "min_order_qty": "1",
+                "stock_status": "on order",
+                "_row": 2
+              },
+              {
+                "part_no": "ELE-5002",
+                "description": "Generator AVR module",
+                "category": "Electrical",
+                "compatible_equipment": "Leroy-Somer LSA 47.2",
+                "unit": "piece",
+                "unit_price_usd": "1450.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "20",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 22
+              },
+              {
+                "part_no": "ELE-5001",
+                "description": "Circuit breaker 400A",
+                "category": "Electrical",
+                "compatible_equipment": "Main switchboard",
+                "unit": "piece",
+                "unit_price_usd": "2980.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "25",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 21
+              },
+              {
+                "part_no": "ELE-5003",
+                "description": "LED floodlight 200W marine grade",
+                "category": "Electrical",
+                "compatible_equipment": "Deck lighting",
+                "unit": "piece",
+                "unit_price_usd": "340.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "10",
+                "min_order_qty": "4",
+                "stock_status": "in stock",
+                "_row": 23
+              },
+              {
+                "part_no": "ELE-5005",
+                "description": "Shore power cable 50 m",
+                "category": "Electrical",
+                "compatible_equipment": "Shore connection",
+                "unit": "piece",
+                "unit_price_usd": "3650.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "35",
+                "min_order_qty": "1",
+                "stock_status": "on order",
+                "_row": 25
+              },
+              {
+                "part_no": "NAV-6001",
+                "description": "GPS antenna",
+                "category": "Navigation",
+                "compatible_equipment": "Furuno GP-170",
+                "unit": "piece",
+                "unit_price_usd": "890.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "15",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 26
+              },
+              {
+                "part_no": "NAV-6002",
+                "description": "Radar magnetron",
+                "category": "Navigation",
+                "compatible_equipment": "Furuno FAR-2117",
+                "unit": "piece",
+                "unit_price_usd": "2350.00",
+                "supplier_id": "SUP-04",
+                "lead_time_days": "30",
+                "min_order_qty": "1",
+                "stock_status": "out of stock",
+                "_row": 27
+              }
+            ]
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.4532,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": null,
+        "note": "The answer correctly provides the payment terms for Marelec Electrical and Navigation BV based on the context."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 21.55,
+      "error": null
+    },
+    {
+      "case_id": "TC_24",
+      "category": "answerable",
+      "question": "How many days does a superintendent have to review a technical requisition?",
+      "expected_behavior": "answer",
+      "answer": "According to the Fleet Procurement Policy, Superintendents have 2 working days to review technical requisitions.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "procurement_policy-c113dded#c1"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "procurement_policy-c113dded#c5",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.4862,
+          "rank": 1
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c1",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.3997,
+          "rank": 2
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c7",
+          "filename": "supplier_information.pdf",
+          "page": 2,
+          "relevance": 0.3456,
+          "rank": 3
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c3",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.3604,
+          "rank": 4
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c4",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.3131,
+          "rank": 5
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "filename": "supplier_information.pdf",
+          "page": 1,
+          "relevance": 0.1935,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "query": "superintendent review",
+            "file": "spare_parts_catalogue.csv"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 0,
+            "rows": []
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.4862,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": null,
+        "note": "The assistant correctly stated that superintendents have 2 working days to review technical requisitions, supported by the context."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 21.99,
+      "error": null
+    },
+    {
+      "case_id": "TC_25",
+      "category": "answerable",
+      "question": "What is the unit price for the fire pump wear ring set?",
+      "expected_behavior": "answer",
+      "answer": "The unit price for the Fire pump wear ring set (Part No: PMP-3004) is 410.00 USD.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "spare_parts_catalogue-6a667901#r16"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r16",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 16,
+          "relevance": 0.5287,
+          "rank": 1
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r4",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 4,
+          "relevance": 0.3069,
+          "rank": 2
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r31",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 31,
+          "relevance": 0.3736,
+          "rank": 3
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r38",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 38,
+          "relevance": 0.3226,
+          "rank": 4
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r35",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 35,
+          "relevance": 0.3214,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r13",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 13,
+          "relevance": 0.3196,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "query": "fire pump wear ring set"
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 13,
+            "rows": [
+              {
+                "part_no": "PMP-3004",
+                "description": "Fire pump wear ring set",
+                "category": "Pumps",
+                "compatible_equipment": "Shinko SVS-200",
+                "unit": "set",
+                "unit_price_usd": "410.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "18",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 16
+              },
+              {
+                "part_no": "MEP-1004",
+                "description": "Piston ring set (4 rings)",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "set",
+                "unit_price_usd": "2150.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "28",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 4
+              },
+              {
+                "part_no": "MEP-1002",
+                "description": "Fuel injection pump plunger and barrel",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "set",
+                "unit_price_usd": "6850.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "35",
+                "min_order_qty": "1",
+                "stock_status": "on order",
+                "_row": 2
+              },
+              {
+                "part_no": "DCK-8003",
+                "description": "Winch brake lining set",
+                "category": "Deck",
+                "compatible_equipment": "Mooring winch",
+                "unit": "set",
+                "unit_price_usd": "1960.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "30",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 37
+              },
+              {
+                "part_no": "MEP-1003",
+                "description": "Cylinder liner O-ring kit",
+                "category": "Main engine",
+                "compatible_equipment": "MAN B&W S50MC-C",
+                "unit": "kit",
+                "unit_price_usd": "310.00",
+                "supplier_id": "SUP-01",
+                "lead_time_days": "14",
+                "min_order_qty": "4",
+                "stock_status": "in stock",
+                "_row": 3
+              },
+              {
+                "part_no": "PMP-3001",
+                "description": "Mechanical seal for centrifugal pump",
+                "category": "Pumps",
+                "compatible_equipment": "Alfa Laval LKH-20",
+                "unit": "piece",
+                "unit_price_usd": "560.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "10",
+                "min_order_qty": "2",
+                "stock_status": "in stock",
+                "_row": 13
+              },
+              {
+                "part_no": "AUX-2005",
+                "description": "Main bearing shell pair",
+                "category": "Auxiliary engine",
+                "compatible_equipment": "Wartsila 6L20",
+                "unit": "pair",
+                "unit_price_usd": "920.00",
+                "supplier_id": "SUP-02",
+                "lead_time_days": "30",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 11
+              },
+              {
+                "part_no": "PMP-3003",
+                "description": "Ballast pump shaft sleeve",
+                "category": "Pumps",
+                "compatible_equipment": "Shinko SVS-200",
+                "unit": "piece",
+                "unit_price_usd": "690.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "18",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 15
+              },
+              {
+                "part_no": "PMP-3002",
+                "description": "Impeller bronze 220 mm",
+                "category": "Pumps",
+                "compatible_equipment": "Alfa Laval LKH-20",
+                "unit": "piece",
+                "unit_price_usd": "1340.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "21",
+                "min_order_qty": "1",
+                "stock_status": "in stock",
+                "_row": 14
+              },
+              {
+                "part_no": "PMP-3005",
+                "description": "Bilge pump diaphragm",
+                "category": "Pumps",
+                "compatible_equipment": "Desmi S80",
+                "unit": "piece",
+                "unit_price_usd": "95.00",
+                "supplier_id": "SUP-03",
+                "lead_time_days": "7",
+                "min_order_qty": "5",
+                "stock_status": "in stock",
+                "_row": 17
+              }
+            ]
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.5287,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [],
+        "corrects_false_premise": false,
+        "note": "The assistant correctly provided the unit price for the fire pump wear ring set based on the documents."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 4.12,
+      "error": null
+    },
+    {
+      "case_id": "TC_26",
+      "category": "answerable",
+      "question": "What is the minimum order quantity for the cylinder liner O-ring kit?",
+      "expected_behavior": "answer",
+      "answer": "The minimum order quantity for the Cylinder liner O-ring kit (part number MEP-1003) is 4 units.",
+      "refused": false,
+      "confidence": "high",
+      "cited_sources": [
+        "spare_parts_catalogue-6a667901#r3",
+        "tool:csv_lookup"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r3",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 3,
+          "relevance": 0.5019,
+          "rank": 1
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c2",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.4433,
+          "rank": 2
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c3",
+          "filename": "procurement_policy.pdf",
+          "page": 1,
+          "relevance": 0.3871,
+          "rank": 3
+        },
+        {
+          "chunk_id": "procurement_policy-c113dded#c4",
+          "filename": "procurement_policy.pdf",
+          "page": 2,
+          "relevance": 0.3384,
+          "rank": 4
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r4",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 4,
+          "relevance": 0.3355,
+          "rank": 5
+        },
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r10",
+          "filename": "spare_parts_catalogue.csv",
+          "page": 10,
+          "relevance": 0.3323,
+          "rank": 6
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "file": "spare_parts_catalogue.csv",
+            "filters": {
+              "description": "cylinder liner O-ring kit"
+            },
+            "columns": [
+              "min_order_qty"
+            ]
+          },
+          "ok": true,
+          "result": {
+            "file": "spare_parts_catalogue.csv",
+            "columns": [
+              "part_no",
+              "description",
+              "category",
+              "compatible_equipment",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty",
+              "stock_status"
+            ],
+            "total_matches": 1,
+            "rows": [
+              {
+                "min_order_qty": "4",
+                "_row": 3
+              }
+            ]
+          }
+        }
+      ],
+      "checks": {
+        "refused": false,
+        "refusal_source": null,
+        "best_relevance": 0.5019,
+        "grounding_warnings": [],
+        "evidence_chunk_retrieved": true,
+        "facts_in_context": 1.0,
+        "retrieval_hit": true,
+        "expected_source_retrieved": true,
+        "citation_correct": true,
+        "det_fact_recall": 1.0,
+        "ungrounded_numbers": [],
+        "fact_recall": 1.0,
+        "facts_present": [
+          true
+        ],
+        "hallucinated": false
+      },
+      "judge": {
+        "passes": 1,
+        "model": "gemini-3.5-flash-lite",
+        "self_preference_risk": false,
+        "order_pass1": [
+          0
+        ],
+        "present": [
+          true
+        ],
+        "pass1": [
+          true
+        ],
+        "pass2": null,
+        "disagreements": 0,
+        "unsupported_claims": [],
+        "raw_unsupported_claims": [
+          "units"
+        ],
+        "corrects_false_premise": null,
+        "note": "The assistant correctly identified the minimum order quantity as 4, but appended 'units' which is not explicitly stated in the context (the unit in the catalogue is 'kit')."
+      },
+      "passed": true,
+      "failure_class": null,
+      "failure_reason": "",
+      "latency_s": 7.67,
+      "error": null
+    }
+  ],
+  "created_at": "2026-11-26T20:01:11+00:00"
+}

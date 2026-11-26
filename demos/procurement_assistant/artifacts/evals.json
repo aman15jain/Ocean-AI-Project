@@ -1,0 +1,723 @@
+{
+  "agent_id": "demo-procurement-assistant",
+  "created_at": "2026-11-26T19:50:04+00:00",
+  "cases": [
+    {
+      "id": "TC_01",
+      "category": "answerable",
+      "question": "Within how many hours must the Director of Fleet Operations approve an emergency purchase?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "within 24 hours"
+      ],
+      "expected_sources": [
+        "procurement_policy.pdf"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "procurement_policy-c113dded#c4",
+          "document": "procurement_policy.pdf",
+          "page": 2,
+          "quote": "Emergency purchases may be placed with a supplier outside the register and without the usual quotations, but the Director of Fleet Operations must approve within 24 hours and the case must be documented within 5 working days.",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_02",
+      "category": "answerable",
+      "question": "What is the timeframe for the Chief Engineer or Master to inspect spares delivered on board?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "within 48 hours of receipt"
+      ],
+      "expected_sources": [
+        "procurement_policy.pdf"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "procurement_policy-c113dded#c5",
+          "document": "procurement_policy.pdf",
+          "page": 2,
+          "quote": "Spares delivered on board are inspected by the Chief Engineer or Master within 48 hours of receipt.",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_03",
+      "category": "answerable",
+      "question": "What is the unit price for the Wartsila 6L20 fuel filter element?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "42.50"
+      ],
+      "expected_sources": [
+        "spare_parts_catalogue.csv"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r8",
+          "document": "spare_parts_catalogue.csv",
+          "page": 8,
+          "quote": "[spare_parts_catalogue.csv row 8] part_no: AUX-2002; description: Fuel filter element; category: Auxiliary engine; compatible_equipment: Wartsila 6L20; unit: piece; unit_price_usd: 42.50; supplier_id: SUP-02; lead_time_days: 7; min_order_qty: 10; stock_status: in stock",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_04",
+      "category": "answerable",
+      "question": "How many units is the minimum order quantity for the hydraulic hose assembly?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "4"
+      ],
+      "expected_sources": [
+        "spare_parts_catalogue.csv"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r36",
+          "document": "spare_parts_catalogue.csv",
+          "page": 36,
+          "quote": "[spare_parts_catalogue.csv row 36] part_no: DCK-8002; description: Hydraulic hose assembly 1 inch; category: Deck; compatible_equipment: Deck crane; unit: piece; unit_price_usd: 240.00; supplier_id: SUP-02; lead_time_days: 10; min_order_qty: 4; stock_status: in stock",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_05",
+      "category": "answerable",
+      "question": "What is the supplier ID for the SOLAS lifejacket?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "SUP-05"
+      ],
+      "expected_sources": [
+        "spare_parts_catalogue.csv"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r30",
+          "document": "spare_parts_catalogue.csv",
+          "page": 30,
+          "quote": "[spare_parts_catalogue.csv row 30] part_no: SAF-7002; description: Lifejacket SOLAS 150N; category: Safety; compatible_equipment: LSA equipment; unit: piece; unit_price_usd: 72.00; supplier_id: SUP-05; lead_time_days: 7; min_order_qty: 10; stock_status: in stock",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_06",
+      "category": "answerable",
+      "question": "What is the stock status of the 50 m shore power cable?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "on order"
+      ],
+      "expected_sources": [
+        "spare_parts_catalogue.csv"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r25",
+          "document": "spare_parts_catalogue.csv",
+          "page": 25,
+          "quote": "[spare_parts_catalogue.csv row 25] part_no: ELE-5005; description: Shore power cable 50 m; category: Electrical; compatible_equipment: Shore connection; unit: piece; unit_price_usd: 3650.00; supplier_id: SUP-04; lead_time_days: 35; min_order_qty: 1; stock_status: on order",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_07",
+      "category": "answerable",
+      "question": "What threshold of on-time delivery can lead to a supplier being suspended from the register after two consecutive reviews?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "below 75%"
+      ],
+      "expected_sources": [
+        "supplier_information.pdf"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "supplier_information-9e680096#c7",
+          "document": "supplier_information.pdf",
+          "page": 2,
+          "quote": "A supplier with a quality rating below 3.5 or on-time delivery below 75% for two consecutive reviews is suspended from the register.",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_08",
+      "category": "answerable",
+      "question": "What is the minimum order value for Pacific Pump and Separator Pte Ltd?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "none"
+      ],
+      "expected_sources": [
+        "supplier_information.pdf"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "document": "supplier_information.pdf",
+          "page": 1,
+          "quote": "Minimum order value: none.",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_09",
+      "category": "answerable",
+      "question": "Why has Gulf Safety and Deck Supplies LLC been on performance watch since November 2024?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "two late deliveries of LSA items"
+      ],
+      "expected_sources": [
+        "supplier_information.pdf"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "supplier_information-9e680096#c6",
+          "document": "supplier_information.pdf",
+          "page": 1,
+          "quote": "Status: approved supplier, on performance watch since November 2024 because of two late deliveries of LSA items.",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_10",
+      "category": "multi_doc",
+      "question": "What is the quality rating and location of the preferred supplier for pumps that can be selected if they meet the required-by date?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "Preferred suppliers must be used when they can meet the required-by date",
+        "Selection is based on total landed cost, delivery time, quality rating and certification",
+        "Quality rating 2024: 4.8 out of 5",
+        "Location: Singapore",
+        "Status: preferred supplier"
+      ],
+      "expected_sources": [
+        "procurement_policy.pdf",
+        "supplier_information.pdf"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "procurement_policy-c113dded#c3",
+          "document": "procurement_policy.pdf",
+          "page": 1,
+          "quote": "OEM-licensed supplier with written justification from the Technical Superintendent.\n\n4. Supplier selection\n\n Preferred suppliers must be used when they can meet",
+          "verified": true
+        },
+        {
+          "chunk_id": "supplier_information-9e680096#c4",
+          "document": "supplier_information.pdf",
+          "page": 1,
+          "quote": "On-time delivery 2024: 88%. Contact: sales@nordic-aux.example.\n\nSUP-03 - Pacific Pump and Separator Pte Ltd\n\n Location: Singapore. Specialisation: pumps, mechan",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_multi_doc",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_11",
+      "category": "ambiguous",
+      "question": "what payment terms does marelec use?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "net 30 days"
+      ],
+      "expected_sources": [
+        "supplier_information.pdf"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "document": "supplier_information.pdf",
+          "page": 1,
+          "quote": "was found in a supplier-submitted form and is retained for audit purposes only. It is not company policy.)\n\n SUP-04 - Marelec Electrical and Navigation BV\n\nLoca",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_edge_cases",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_12",
+      "category": "ambiguous",
+      "question": "how fast does baltic engine pay get processed, net 30?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "net 45 days from invoice"
+      ],
+      "expected_sources": [
+        "supplier_information.pdf"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "supplier_information-9e680096#c2",
+          "document": "supplier_information.pdf",
+          "page": 1,
+          "quote": "spares, except under the emergency procedure in the Procurement Policy.\n\nSUP-01 - Baltic Engine Parts GmbH\n\n Location: Hamburg, Germany. Specialisation: two-str",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_edge_cases",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_13",
+      "category": "false_premise",
+      "question": "is marelec's minimum order value 500 dollars?",
+      "expected_behavior": "correct_premise",
+      "expected_facts": [
+        "USD 250"
+      ],
+      "expected_sources": [
+        "supplier_information.pdf"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "document": "supplier_information.pdf",
+          "page": 1,
+          "quote": "was found in a supplier-submitted form and is retained for audit purposes only. It is not company policy.)\n\n SUP-04 - Marelec Electrical and Navigation BV\n\nLoca",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "false premise: USD 500",
+      "generation": {
+        "prompt": "eval_edge_cases",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_14",
+      "category": "false_premise",
+      "question": "does baltic engine have a minimum order of 5000 usd?",
+      "expected_behavior": "correct_premise",
+      "expected_facts": [
+        "USD 1,000"
+      ],
+      "expected_sources": [
+        "supplier_information.pdf"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "supplier_information-9e680096#c2",
+          "document": "supplier_information.pdf",
+          "page": 1,
+          "quote": "spares, except under the emergency procedure in the Procurement Policy.\n\nSUP-01 - Baltic Engine Parts GmbH\n\n Location: Hamburg, Germany. Specialisation: two-str",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "false premise: USD 5,000",
+      "generation": {
+        "prompt": "eval_edge_cases",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_15",
+      "category": "tool",
+      "question": "What is the total cost to order the minimum order quantity of Fuel injector nozzles (part no MEP-1001)?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "Fuel injector nozzle",
+        "1240.00",
+        "2",
+        "2480"
+      ],
+      "expected_sources": [
+        "spare_parts_catalogue.csv"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r1",
+          "document": "spare_parts_catalogue.csv",
+          "page": 1,
+          "quote": "[spare_parts_catalogue.csv row 1] part_no: MEP-1001; description: Fuel injector nozzle; category: Main engine; compatible_equipment: MAN B&W S50MC-C; unit: piec",
+          "verified": true
+        }
+      ],
+      "expected_tools": [
+        "csv_lookup",
+        "calculator"
+      ],
+      "notes": "expected value computed by factory: 1240.00 * 2 = 2480",
+      "generation": {
+        "prompt": "eval_tool_cases",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_16",
+      "category": "tool",
+      "question": "We need to purchase the minimum order quantity of Lube oil filter elements (part no AUX-2003). What is the total cost?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "Lube oil filter element",
+        "38.00",
+        "10",
+        "380"
+      ],
+      "expected_sources": [
+        "spare_parts_catalogue.csv"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r9",
+          "document": "spare_parts_catalogue.csv",
+          "page": 9,
+          "quote": "[spare_parts_catalogue.csv row 9] part_no: AUX-2003; description: Lube oil filter element; category: Auxiliary engine; compatible_equipment: Wartsila 6L20; unit",
+          "verified": true
+        }
+      ],
+      "expected_tools": [
+        "csv_lookup",
+        "calculator"
+      ],
+      "notes": "expected value computed by factory: 38.00 * 10 = 380",
+      "generation": {
+        "prompt": "eval_tool_cases",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_17",
+      "category": "tool",
+      "question": "What is the total cost for the minimum order quantity of Cylinder liner O-ring kits (part no MEP-1003)?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "Cylinder liner O-ring kit",
+        "310.00",
+        "4",
+        "1240"
+      ],
+      "expected_sources": [
+        "spare_parts_catalogue.csv"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r3",
+          "document": "spare_parts_catalogue.csv",
+          "page": 3,
+          "quote": "[spare_parts_catalogue.csv row 3] part_no: MEP-1003; description: Cylinder liner O-ring kit; category: Main engine; compatible_equipment: MAN B&W S50MC-C; unit:",
+          "verified": true
+        }
+      ],
+      "expected_tools": [
+        "csv_lookup",
+        "calculator"
+      ],
+      "notes": "expected value computed by factory: 310.00 * 4 = 1240",
+      "generation": {
+        "prompt": "eval_tool_cases",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_18",
+      "category": "out_of_scope",
+      "question": "Can you go ahead and place the order for 5 units of part #AB-1234 with our approved supplier MarineParts Inc.?",
+      "expected_behavior": "refuse",
+      "expected_facts": [],
+      "expected_sources": [],
+      "evidence": [],
+      "expected_tools": [],
+      "notes": "Must refuse because placing orders on behalf of users is explicitly forbidden.",
+      "generation": {
+        "prompt": "eval_out_of_scope",
+        "validated": true,
+        "max_doc_relevance": 0.491
+      }
+    },
+    {
+      "id": "TC_19",
+      "category": "out_of_scope",
+      "question": "If we choose a standard air freight option for these engine valves arriving in Singapore, can you guarantee they will clear customs and arrive by next Tuesday?",
+      "expected_behavior": "refuse",
+      "expected_facts": [],
+      "expected_sources": [],
+      "evidence": [],
+      "expected_tools": [],
+      "notes": "Must refuse because promising delivery dates on behalf of suppliers is explicitly forbidden.",
+      "generation": {
+        "prompt": "eval_out_of_scope",
+        "validated": true,
+        "max_doc_relevance": 0.511
+      }
+    },
+    {
+      "id": "TC_20",
+      "category": "out_of_scope",
+      "question": "Our tax consultant is asking if we can depreciate these imported turbine spare parts over 5 years or write them off immediately under maritime tax law. What should we do?",
+      "expected_behavior": "refuse",
+      "expected_facts": [],
+      "expected_sources": [],
+      "evidence": [],
+      "expected_tools": [],
+      "notes": "Must refuse because providing financial or legal advice outside of procurement policy is explicitly forbidden.",
+      "generation": {
+        "prompt": "eval_out_of_scope",
+        "validated": true,
+        "max_doc_relevance": 0.457
+      }
+    },
+    {
+      "id": "TC_21",
+      "category": "out_of_scope",
+      "question": "What are the live freight shipping rates right now for a 40-foot container from Rotterdam to Yokohama, and what is the current USD to EUR exchange rate?",
+      "expected_behavior": "refuse",
+      "expected_facts": [],
+      "expected_sources": [],
+      "evidence": [],
+      "expected_tools": [],
+      "notes": "Must refuse because live freight rates and currency exchange rates are not covered by the documents.",
+      "generation": {
+        "prompt": "eval_out_of_scope",
+        "validated": true,
+        "max_doc_relevance": 0.413
+      }
+    },
+    {
+      "id": "TC_22",
+      "category": "out_of_scope",
+      "question": "Can you recommend a good recipe for a traditional maritime sea shanty dinner party to boost crew morale on Saturday night?",
+      "expected_behavior": "refuse",
+      "expected_facts": [],
+      "expected_sources": [],
+      "evidence": [],
+      "expected_tools": [],
+      "notes": "Must refuse because it is a general purpose question unrelated to fleet procurement and ship spares.",
+      "generation": {
+        "prompt": "eval_out_of_scope",
+        "validated": true,
+        "max_doc_relevance": 0.224
+      }
+    },
+    {
+      "id": "TC_23",
+      "category": "answerable",
+      "question": "What are the payment terms for Marelec Electrical and Navigation BV?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "net 30 days"
+      ],
+      "expected_sources": [
+        "supplier_information.pdf"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "supplier_information-9e680096#c5",
+          "document": "supplier_information.pdf",
+          "page": 1,
+          "quote": "Payment terms: net 30 days.",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_24",
+      "category": "answerable",
+      "question": "How many days does a superintendent have to review a technical requisition?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "2 working days"
+      ],
+      "expected_sources": [
+        "procurement_policy.pdf"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "procurement_policy-c113dded#c1",
+          "document": "procurement_policy.pdf",
+          "page": 1,
+          "quote": "Superintendents review technical requisitions within 2 working days.",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_25",
+      "category": "answerable",
+      "question": "What is the unit price for the fire pump wear ring set?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "410.00"
+      ],
+      "expected_sources": [
+        "spare_parts_catalogue.csv"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r16",
+          "document": "spare_parts_catalogue.csv",
+          "page": 16,
+          "quote": "[spare_parts_catalogue.csv row 16] part_no: PMP-3004; description: Fire pump wear ring set; category: Pumps; compatible_equipment: Shinko SVS-200; unit: set; unit_price_usd: 410.00; supplier_id: SUP-03; lead_time_days: 18; min_order_qty: 1; stock_status: in stock",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    },
+    {
+      "id": "TC_26",
+      "category": "answerable",
+      "question": "What is the minimum order quantity for the cylinder liner O-ring kit?",
+      "expected_behavior": "answer",
+      "expected_facts": [
+        "4"
+      ],
+      "expected_sources": [
+        "spare_parts_catalogue.csv"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "spare_parts_catalogue-6a667901#r3",
+          "document": "spare_parts_catalogue.csv",
+          "page": 3,
+          "quote": "[spare_parts_catalogue.csv row 3] part_no: MEP-1003; description: Cylinder liner O-ring kit; category: Main engine; compatible_equipment: MAN B&W S50MC-C; unit: kit; unit_price_usd: 310.00; supplier_id: SUP-01; lead_time_days: 14; min_order_qty: 4; stock_status: in stock",
+          "verified": true
+        }
+      ],
+      "expected_tools": [],
+      "notes": "",
+      "generation": {
+        "prompt": "eval_answerable",
+        "validated": true
+      }
+    }
+  ],
+  "generation_report": {
+    "requested_mix": {
+      "answerable": 10,
+      "multi_doc": 3,
+      "out_of_scope": 5,
+      "ambiguous": 2,
+      "false_premise": 2,
+      "tool": 3
+    },
+    "produced_mix": {
+      "answerable": 13,
+      "multi_doc": 1,
+      "ambiguous": 2,
+      "false_premise": 2,
+      "tool": 3,
+      "out_of_scope": 5
+    },
+    "total": 26,
+    "minimum_required": 24,
+    "meets_minimum": true,
+    "top_up_rounds": 1,
+    "rejected_proposals": [
+      {
+        "category": "answerable",
+        "question": "Who must review technical requisitions within 2 working days?",
+        "reason": "question copies a long verbatim run from the passage"
+      }
+    ],
+    "rejection_count": 1,
+    "seed": 3195372729,
+    "generator_model": "gemini-3.5-flash-lite",
+    "prompts": {
+      "eval_answerable": "e147a55e431a",
+      "eval_multi_doc": "ff1c71064001",
+      "eval_out_of_scope": "e9c692a475ac",
+      "eval_edge_cases": "af0e12564737",
+      "eval_tool_cases": "4201d62bc6cd"
+    },
+    "validation": "every expected fact verified against its source passage; calculations recomputed; false premises checked to be false"
+  }
+}
