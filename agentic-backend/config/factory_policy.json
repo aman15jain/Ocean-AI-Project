@@ -1,0 +1,28 @@
+{
+  "_comment": "Generic factory policy. Nothing here references a specific domain; it is tuned for any brief + document folder.",
+  "eval_mix": {
+    "answerable": 10,
+    "multi_doc": 3,
+    "out_of_scope": 5,
+    "ambiguous": 2,
+    "false_premise": 2,
+    "tool": 3
+  },
+  "fact_match_threshold": 0.7,
+  "case_pass_fact_recall": 0.6,
+  "retrieval": {
+    "min_chunk_size": 300,
+    "max_chunk_size": 1400,
+    "default_top_k": 4,
+    "max_top_k": 10,
+    "default_min_relevance": 0.15
+  },
+  "retrieval_fix_ladder": ["raise_top_k", "hybrid_search", "rechunk", "query_rewrite"],
+  "hallucination_fix_ladder": ["grounding_rule", "strict_grounding", "temperature_zero"],
+  "wrong_refusal_fix_ladder": ["partial_answer_rule", "lower_relevance_threshold"],
+  "prompt_defect_fix_ladder": ["prompt_rule"],
+  "groundability": {
+    "evidence_chunks_per_topic": 5,
+    "quote_match_threshold": 0.8
+  }
+}
