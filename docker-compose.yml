@@ -1,0 +1,38 @@
+services:
+  agentic:
+    build: ./agentic-backend
+    env_file: ./agentic-backend/.env
+    environment:
+      FORGE_STORAGE: /data/storage
+      AGENTIC_HOST: 0.0.0.0
+    volumes:
+      - ./storage:/data/storage
+    expose:
+      - "8001"
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: sqlite:////data/forgeai.db
+      AGENTIC_URL: http://agentic:8001
+      FORGE_STORAGE: /data/storage
+      CORS_ORIGINS: http://localhost:5173
+    volumes:
+      - ./storage:/data/storage
+      - backend-db:/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      - agentic
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  backend-db:

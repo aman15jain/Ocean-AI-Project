@@ -1,0 +1,28 @@
+# secrets
+.env
+*.env
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.db
+
+# node
+node_modules/
+frontend/dist/
+
+# runtime storage (demo artifacts are committed under demos/ instead)
+storage/uploads/*
+storage/vector_db/*
+storage/generated_agents/*
+storage/llm_cache/
+!storage/**/.gitkeep
+
+# misc
+.DS_Store
+*.log
+.tmp_*
