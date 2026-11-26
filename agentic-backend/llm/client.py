@@ -323,7 +323,8 @@ class LLMClient:
                 current = payload["model"]
                 if resp.status_code == 429 and _is_daily_quota(resp):
                     # a per-DAY quota will not recover in seconds: never sleep on it, fail over now
-                    self._exhausted_until[current] = time.time() + _quota_delay(resp)
+                    # re-probe after at most 20 min: the provider's retry hint proved unreliable (quota came back early)
+                    self._exhausted_until[current] = time.time() + min(_quota_delay(resp), 1200.0)
                     nxt = next_model(current)
                     log.warning("LLM %s: %s daily quota exhausted%s", task, current, f", switching to {nxt}" if nxt else "")
                     if nxt is None:
