@@ -247,3 +247,15 @@ def test_answer_contract_rejects_silent_empty_answers():
         _AnswerLLM.model_validate({"sources": ["a#c1"], "confidence": "high"})
     with pytest.raises(ValidationError):
         _AnswerLLM.model_validate({"answer": "  ", "refused": False})
+
+
+def test_infra_errors_are_not_optimizer_targets():
+    from agents.critic_agent import group_failures
+    from optimization.failure_classifier import classify
+    from schemas import CaseResult, EvalCase
+
+    case = EvalCase(id="T", category="answerable", question="q", expected_behavior="answer", expected_facts=["x"])
+    r = CaseResult(case_id="T", category="answerable", question="q", expected_behavior="answer", error="LLM call 'runtime.answer' failed after retries: HTTP 503")
+    r.failure_class, r.failure_reason = classify(case, r)
+    assert r.checks.get("infra_error") and "infrastructure" in r.failure_reason
+    assert group_failures([r]) == {}

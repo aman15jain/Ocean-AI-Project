@@ -23,7 +23,7 @@ class _Diags(BaseModel):
 def group_failures(results: list[CaseResult]) -> dict[str, list[CaseResult]]:
     g: dict[str, list[CaseResult]] = defaultdict(list)
     for r in results:
-        if not r.passed and r.failure_class:
+        if not r.passed and r.failure_class and not r.checks.get("infra_error"):
             g[r.failure_class].append(r)
     return dict(g)
 

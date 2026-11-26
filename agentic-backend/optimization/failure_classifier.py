@@ -17,9 +17,20 @@ Decision tree (every failure gets exactly one of the four required categories):
 from __future__ import annotations
 
 
+_INFRA = ("quota", "failed after retries", "http 5", "http 429", "overloaded", "high demand", "timeout", "transport", "no fallback left")
+
+
+def is_infra_error(err: str | None) -> bool:
+    e = (err or "").lower()
+    return any(s in e for s in _INFRA)
+
+
 def classify(case, res) -> tuple[str, str]:
     c = res.checks
     if res.error:
+        if is_infra_error(res.error):
+            c["infra_error"] = True
+            return "prompt_defect", f"provider/infrastructure error (not agent behaviour, excluded from optimization): {res.error[:150]}"
         return "prompt_defect", f"runtime/output-contract error: {res.error[:150]}"
     if case.expected_behavior == "refuse":
         if c.get("hallucinated"):

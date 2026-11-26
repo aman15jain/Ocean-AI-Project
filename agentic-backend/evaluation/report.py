@@ -89,6 +89,9 @@ def caveats(final: Scorecard, evalset: EvalSet, ground: GroundabilityReport, usa
     dr = final.metrics.get("judge_disagreement_rate")
     if dr is not None:
         out.append(f"LLM judge vs deterministic fact matcher disagreement rate: {round(100 * dr, 1)}% of judged facts (disagreements re-judged with reversed fact order, majority vote).")
+    infra = final.metrics.get("infra_errors") or 0
+    if infra:
+        out.append(f"{infra} case(s) failed because the LLM provider was unavailable (quota/overload), not because of agent behaviour. They are counted as failures (the score is not inflated) and were not targeted by the optimizer; re-run when the provider recovers.")
     if final.score >= 100:
         out.append("A perfect score most likely means the generated test set is too easy - treat it as a smoke test, not proof of quality.")
     if ground.unsupported:
