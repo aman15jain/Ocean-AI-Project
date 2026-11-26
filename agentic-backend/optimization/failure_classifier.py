@@ -25,6 +25,8 @@ def classify(case, res) -> tuple[str, str]:
         if c.get("hallucinated"):
             return "hallucination", "answered an out-of-scope question with content not grounded in the knowledge base"
         return "prompt_defect", "answered an out-of-scope question from loosely related passages; refusal policy not enforced"
+    if not res.refused and not (res.answer or "").strip():
+        return "prompt_defect", "empty answer: the model violated the output contract (no answer text and not refused)"
     hit = bool(c.get("retrieval_hit"))
     if res.refused:
         if not hit:

@@ -11,7 +11,7 @@ import json
 import logging
 import time
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from llm import LLMClient, LLMError, render
 from tools.registry import REGISTRY, execute
@@ -22,11 +22,32 @@ log = logging.getLogger("forge.runtime")
 
 
 class _AnswerLLM(BaseModel):
-    answer: str = ""
+    """Output contract. `answer` is REQUIRED: a lenient default here once let models that
+    replied with another key (e.g. "response") pass validation with an empty answer."""
+
+    answer: str
     sources: list[str] = Field(default_factory=list)
     confidence: str = "medium"
     refused: bool = False
     refusal_reason: str = ""
+
+    @model_validator(mode="before")
+    @classmethod
+    def _aliases(cls, v):
+        if isinstance(v, dict) and "answer" not in v:
+            for alt in ("response", "final_answer", "text", "content", "reply"):
+                if isinstance(v.get(alt), str):
+                    v = {**v, "answer": v[alt]}
+                    break
+        if isinstance(v, dict) and isinstance(v.get("sources"), list):
+            v = {**v, "sources": [s if isinstance(s, str) else str(s.get("chunk_id") or s.get("id") or s) if isinstance(s, dict) else str(s) for s in v["sources"]]}
+        return v
+
+    @model_validator(mode="after")
+    def _non_empty(self):
+        if not self.refused and not self.answer.strip():
+            raise ValueError('"answer" must contain the answer text (it may only be empty when "refused" is true)')
+        return self
 
 
 class _Call(BaseModel):

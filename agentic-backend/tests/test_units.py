@@ -93,7 +93,8 @@ def _res(**checks):
     from schemas import CaseResult
 
     refused = checks.pop("refused", False)
-    return CaseResult(case_id="T", category="answerable", question="q", expected_behavior="answer", refused=refused, checks=checks)
+    answer = checks.pop("answer", "some answer text")
+    return CaseResult(case_id="T", category="answerable", question="q", expected_behavior="answer", refused=refused, answer=answer, checks=checks)
 
 
 def test_failure_classifier_tree():
@@ -107,6 +108,7 @@ def test_failure_classifier_tree():
     assert classify(ans, _res(retrieval_hit=False))[0] == "retrieval_miss"
     assert classify(ans, _res(retrieval_hit=True, hallucinated=True))[0] == "hallucination"
     assert classify(ans, _res(retrieval_hit=True, fact_recall=0.2))[0] == "prompt_defect"
+    assert "output contract" in classify(ans, _res(retrieval_hit=True, answer=""))[1]
     r = _res(hallucinated=True)
     r.expected_behavior = "refuse"
     assert classify(oos, r)[0] == "hallucination"
@@ -230,3 +232,18 @@ def test_fallback_chain_skips_overloaded_and_daily_exhausted_models(monkeypatch)
     assert seen == ["lite"]
     LLMClient._overloaded_until.clear()
     LLMClient._exhausted_until.clear()
+
+
+def test_answer_contract_rejects_silent_empty_answers():
+    """Bug: a model replying {"response": ...} or {} produced an empty, unrepaired answer."""
+    import pytest
+    from pydantic import ValidationError
+
+    from runtime.chat_runner import _AnswerLLM
+
+    assert _AnswerLLM.model_validate({"response": "40 hours", "sources": ["a#c1"]}).answer == "40 hours"
+    assert _AnswerLLM.model_validate({"answer": "", "refused": True}).refused
+    with pytest.raises(ValidationError):
+        _AnswerLLM.model_validate({"sources": ["a#c1"], "confidence": "high"})
+    with pytest.raises(ValidationError):
+        _AnswerLLM.model_validate({"answer": "  ", "refused": False})
